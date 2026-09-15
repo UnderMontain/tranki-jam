@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://c2lbprtdotqtm"]
+
+[ext_resource type="Script" uid="uid://424p5dp6qjy4" path="res://ui/hud/hud_layer.gd" id="1_vusxs"]
+[ext_resource type="Script" uid="uid://coyjv62sonq7g" path="res://core/controllers/pause_menu_handler.gd" id="2_3kbxs"]
+
+[node name="HudLayer" type="CanvasLayer" unique_id=1473271641 node_paths=PackedStringArray("pause_menu_handler")]
+script = ExtResource("1_vusxs")
+pause_menu_handler = NodePath("PauseMenuHandler")
+
+[node name="PauseMenuHandler" type="Node" parent="." unique_id=1428177272]
+script = ExtResource("2_3kbxs")
+metadata/_custom_type_script = "uid://coyjv62sonq7g"
+
+[node name="PauseMenu" type="Control" parent="." unique_id=1253856114]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="PauseMenu" unique_id=2036155320]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Button" type="Button" parent="PauseMenu" unique_id=1292308109]
+custom_minimum_size = Vector2(128, 54)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -24.0
+offset_top = -15.5
+offset_right = 24.0
+offset_bottom = 15.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Close"
+
+[node name="Button2" type="Button" parent="PauseMenu" unique_id=211213786]
+custom_minimum_size = Vector2(128, 54)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -64.0
+offset_top = -101.0
+offset_right = 64.0
+offset_bottom = -47.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Option"

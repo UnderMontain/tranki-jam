@@ -1,0 +1,41 @@
+# ─── Sistema operativo ───────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ─── Godot 4 - Caché interna (regenerable, no commitear) ───
+.godot/
+.nomedia
+
+# ─── Godot - configuración de export ─────────────────
+export.cfg
+export_credentials.cfg
+# export_presets.cfg se versiona a propósito (contiene los presets de Web/Windows/etc.)
+
+# ─── Godot - temporales y traducciones ───────────────
+*.tmp
+*.translation
+~*.dll
+
+# ─── Mono/C# (no molestan aunque no uses C#) ─────────
+.mono/
+data_*/
+mono_crash.*.json
+
+# ─── Android ─────────────────────────────────────────
+/android/.gradle/
+/android/.cxx/
+/android/build/
+
+# ─── iOS ─────────────────────────────────────────────
+/ios/
+
+# ─── Builds ──────────────────────────────────────────
+/build/
+/dist/
+*.exe
+*.apk
+*.aab
+*.ipa
+*.x86_64
+*.pck

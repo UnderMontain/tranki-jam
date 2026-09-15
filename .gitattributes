@@ -1,0 +1,37 @@
+# === TEXTO (line endings normalizados) ===
+*.gd text eol=lf
+*.tscn text eol=lf
+*.tres text eol=lf
+*.shader text eol=lf
+*.glsl text eol=lf
+*.gdshader text eol=lf
+*.godot text eol=lf
+*.txt text eol=lf
+*.cfg text eol=lf
+*.ini text eol=lf
+*.json text eol=lf
+*.csv text eol=lf
+*.yml text eol=lf
+*.md text eol=lf
+*.import text eol=lf
+*.escn text eol=lf
+
+# === BINARIOS (sin diff, sin normalización) ===
+*.res binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.ogg binary
+*.wav binary
+*.mp3 binary
+*.webm binary
+*.mp4 binary
+*.ttf binary
+*.otf binary
+*.mesh binary
+*.mesh.bin binary
+*.stl binary
+*.fbx binary
+*.glb binary
+*.atlastex binary
+*.bin binary

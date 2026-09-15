@@ -1,0 +1,145 @@
+[gd_scene format=3 uid="uid://dh0ogti1gkct1"]
+
+[ext_resource type="Script" uid="uid://dlgghju811ii" path="res://ui/main_menu/main_menu.gd" id="1_mu8pm"]
+[ext_resource type="Script" uid="uid://lj4yue74g2gv" path="res://ui/main_menu/script/audio_bus_slider.gd" id="2_omy8q"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h7g2k"]
+bg_color = Color(0, 0, 0, 1)
+
+[node name="MainMenu" type="CanvasLayer" unique_id=2084906126 node_paths=PackedStringArray("opcion_menu", "music_volumen_slider", "sfx_volumen_slider")]
+script = ExtResource("1_mu8pm")
+opcion_menu = NodePath("OpcionMenu")
+music_volumen_slider = NodePath("OpcionMenu/VBoxContainer/MusicVolumenSlider")
+sfx_volumen_slider = NodePath("OpcionMenu/VBoxContainer/SFXVolumenSlider")
+
+[node name="Menu" type="Control" parent="." unique_id=272142129]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Button" type="Button" parent="Menu" unique_id=404887472]
+custom_minimum_size = Vector2(124, 54)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -62.0
+offset_top = -108.0
+offset_right = 62.0
+offset_bottom = -54.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Start"
+
+[node name="Button2" type="Button" parent="Menu" unique_id=1728672718]
+custom_minimum_size = Vector2(124, 54)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -62.0
+offset_top = -25.0
+offset_right = 62.0
+offset_bottom = 29.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Opcion"
+
+[node name="Button3" type="Button" parent="Menu" unique_id=326338451]
+custom_minimum_size = Vector2(124, 54)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -62.0
+offset_top = 53.0
+offset_right = 62.0
+offset_bottom = 107.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Exit"
+
+[node name="OpcionMenu" type="Control" parent="." unique_id=646300231]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="OpcionMenu" unique_id=582718476]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_h7g2k")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="OpcionMenu" unique_id=26555175]
+custom_minimum_size = Vector2(124, 0)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -62.0
+offset_top = -124.0
+offset_right = 62.0
+offset_bottom = -43.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 1
+
+[node name="Label" type="Label" parent="OpcionMenu/VBoxContainer" unique_id=1170421487]
+layout_mode = 2
+text = "Music"
+horizontal_alignment = 1
+
+[node name="MusicVolumenSlider" type="HSlider" parent="OpcionMenu/VBoxContainer" unique_id=550749553]
+layout_mode = 2
+max_value = 1.0
+step = 0.01
+value = 1.0
+script = ExtResource("2_omy8q")
+
+[node name="Label2" type="Label" parent="OpcionMenu/VBoxContainer" unique_id=1663327500]
+layout_mode = 2
+text = "SFX"
+horizontal_alignment = 1
+
+[node name="SFXVolumenSlider" type="HSlider" parent="OpcionMenu/VBoxContainer" unique_id=1908241241]
+layout_mode = 2
+value = 100.0
+
+[node name="Back" type="Button" parent="OpcionMenu" unique_id=1085489649]
+custom_minimum_size = Vector2(124, 54)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -22.5
+offset_top = -15.5
+offset_right = 22.5
+offset_bottom = 15.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Back"
+
+[connection signal="pressed" from="Menu/Button" to="." method="_on_start_pressed"]
+[connection signal="pressed" from="Menu/Button2" to="." method="_on_option_pressed"]
+[connection signal="pressed" from="Menu/Button3" to="." method="_exit_game"]
+[connection signal="pressed" from="OpcionMenu/Back" to="." method="_on_opcion_pressed"]
