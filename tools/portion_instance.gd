@@ -4,7 +4,7 @@ extends Area2D
 @onready var collision: CollisionPolygon2D = $CollisionPolygon2D
 @onready var slots_container: Node2D = $Slots
 
-func setup(radius: float,inner_radius:float, start_angle: float, end_angle: float, num_slots: int, textura: Texture2D = null):
+func setup(radius: float,inner_radius:float, start_angle: float, end_angle: float, textura: Texture2D = null):
 	var pts = _get_slice_points(radius,inner_radius, start_angle, end_angle)
 	polygon.polygon = pts
 	collision.polygon = pts
