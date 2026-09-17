@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://buhlh1kuo37wx"]
 
-[ext_resource type="PackedScene" uid="uid://bwln4i6xq20ee" path="res://scene/tile.tscn" id="1_s4405"]
+[ext_resource type="PackedScene" uid="uid://bwln4i6xq20ee" path="res://scene/cell.tscn" id="1_s4405"]
 
 [node name="Level" type="Node2D" unique_id=1529466255]
 
