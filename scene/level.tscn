@@ -1,8 +1,11 @@
 [gd_scene format=3 uid="uid://buhlh1kuo37wx"]
 
+[ext_resource type="Script" uid="uid://djdy7ndsw4k03" path="res://scene/level.gd" id="1_36wlx"]
 [ext_resource type="PackedScene" uid="uid://bwln4i6xq20ee" path="res://scene/cell.tscn" id="1_s4405"]
 
-[node name="Level" type="Node2D" unique_id=1529466255]
+[node name="Level" type="Node2D" unique_id=1529466255 node_paths=PackedStringArray("cells")]
+script = ExtResource("1_36wlx")
+cells = [NodePath("Area2D"), NodePath("Area2D2"), NodePath("Area2D3"), NodePath("Area2D4"), NodePath("Area2D5"), NodePath("Area2D6"), NodePath("Area2D7"), NodePath("Area2D8")]
 
 [node name="Area2D" parent="." unique_id=926780219 instance=ExtResource("1_s4405")]
 

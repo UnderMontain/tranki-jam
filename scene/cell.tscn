@@ -1,6 +1,9 @@
 [gd_scene format=3 uid="uid://bwln4i6xq20ee"]
 
+[ext_resource type="Script" uid="uid://dvnnf568t4is1" path="res://scene/cell.gd" id="1_oou56"]
+
 [node name="Cell" type="Area2D" unique_id=926780219]
+script = ExtResource("1_oou56")
 
 [node name="Polygon2D" type="Polygon2D" parent="." unique_id=706958791]
 color = Color(1, 0, 1, 1)
