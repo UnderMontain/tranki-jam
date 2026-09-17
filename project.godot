@@ -36,6 +36,7 @@ window/stretch/aspect="expand"
 folder_colors={
 "res://autoloads/": "red",
 "res://core/": "orange",
+"res://tools/": "gray",
 "res://ui/": "yellow"
 }
 
