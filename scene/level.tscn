@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://buhlh1kuo37wx"]
+
+[ext_resource type="PackedScene" uid="uid://bwln4i6xq20ee" path="res://scene/tile.tscn" id="1_s4405"]
+
+[node name="Level" type="Node2D" unique_id=1529466255]
+
+[node name="Area2D" parent="." unique_id=926780219 instance=ExtResource("1_s4405")]
+
+[node name="Area2D2" parent="." unique_id=2012715142 instance=ExtResource("1_s4405")]
+rotation = 0.7853982
+
+[node name="Area2D3" parent="." unique_id=1821421313 instance=ExtResource("1_s4405")]
+rotation = 1.5707964
+
+[node name="Area2D4" parent="." unique_id=1171720260 instance=ExtResource("1_s4405")]
+rotation = 2.3561945
+
+[node name="Area2D5" parent="." unique_id=1651366398 instance=ExtResource("1_s4405")]
+rotation = 3.1415927
+
+[node name="Area2D6" parent="." unique_id=1996286863 instance=ExtResource("1_s4405")]
+rotation = 3.9269907
+
+[node name="Area2D7" parent="." unique_id=290245229 instance=ExtResource("1_s4405")]
+rotation = 4.712389
+
+[node name="Area2D8" parent="." unique_id=137659601 instance=ExtResource("1_s4405")]
+rotation = 5.497787
