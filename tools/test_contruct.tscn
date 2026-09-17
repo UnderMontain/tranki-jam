@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://d1v5oumxssdx0"]
+
+[ext_resource type="Script" uid="uid://cqcisj3p413as" path="res://tools/test_contruct.gd" id="1_jh8rd"]
+[ext_resource type="PackedScene" uid="uid://hv64kypkoqvo" path="res://tools/portion_instance.tscn" id="2_1xr35"]
+[ext_resource type="PackedScene" uid="uid://bwln4i6xq20ee" path="res://scene/tile.tscn" id="3_j7bx7"]
+
+[sub_resource type="Curve2D" id="Curve2D_t14c6"]
+
+[node name="Test" type="Node2D" unique_id=1646054380]
+position = Vector2(800, 450)
+script = ExtResource("1_jh8rd")
+casilla_scene = ExtResource("2_1xr35")
+
+[node name="Path2D" type="Path2D" parent="." unique_id=219210232]
+curve = SubResource("Curve2D_t14c6")
+
+[node name="Area2D" parent="." unique_id=926780219 instance=ExtResource("3_j7bx7")]
+position = Vector2(-234, -41)

@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://hv64kypkoqvo"]
+
+[ext_resource type="Script" uid="uid://cfk43pn85r2px" path="res://tools/portion_instance.gd" id="1_a4xp5"]
+
+[node name="Area2D" type="Area2D" unique_id=926780219]
+script = ExtResource("1_a4xp5")
+
+[node name="Polygon2D" type="Polygon2D" parent="." unique_id=706958791]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=1591696243]
+
+[node name="Slots" type="Node2D" parent="." unique_id=373468658]
