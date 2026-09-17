@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bwln4i6xq20ee"]
 
-[node name="Tile" type="Area2D" unique_id=926780219]
+[node name="Cell" type="Area2D" unique_id=926780219]
 
 [node name="Polygon2D" type="Polygon2D" parent="." unique_id=706958791]
 color = Color(1, 0, 1, 1)
