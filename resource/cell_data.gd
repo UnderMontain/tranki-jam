@@ -1,5 +1,9 @@
 extends Resource
 class_name CellData
 
-var slots: Array[SlotData]
+@export var terrain: TerrainData
+@export var slots_data: Array[SlotData]
 var enemys: Array[EnemyData]
+
+func setup():
+	pass
