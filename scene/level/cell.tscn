@@ -1,0 +1,84 @@
+[gd_scene format=3 uid="uid://bwln4i6xq20ee"]
+
+[ext_resource type="Script" uid="uid://dvnnf568t4is1" path="res://scene/level/cell.gd" id="1_5gda0"]
+[ext_resource type="Script" uid="uid://cjdrh0uo70rtv" path="res://resource/cell_data.gd" id="2_vf1yb"]
+[ext_resource type="Script" uid="uid://bvodbph1ufiow" path="res://resource/slot_data.gd" id="3_dkpn3"]
+[ext_resource type="Texture2D" uid="uid://ckmc4iooxnl07" path="res://asset/sprite/Grass_07_basecolor.png" id="4_38pf6"]
+[ext_resource type="Script" uid="uid://b24jxv16clvge" path="res://scene/level/slot.gd" id="5_vf1yb"]
+
+[sub_resource type="Resource" id="Resource_oou56"]
+script = ExtResource("2_vf1yb")
+terrain = ExtResource("4_38pf6")
+metadata/_custom_type_script = "uid://cjdrh0uo70rtv"
+
+[sub_resource type="Resource" id="Resource_ea0e1"]
+script = ExtResource("3_dkpn3")
+metadata/_custom_type_script = "uid://bvodbph1ufiow"
+
+[sub_resource type="Resource" id="Resource_viciw"]
+script = ExtResource("3_dkpn3")
+metadata/_custom_type_script = "uid://bvodbph1ufiow"
+
+[sub_resource type="Resource" id="Resource_4yio3"]
+script = ExtResource("3_dkpn3")
+metadata/_custom_type_script = "uid://bvodbph1ufiow"
+
+[sub_resource type="Resource" id="Resource_l2k4n"]
+script = ExtResource("3_dkpn3")
+metadata/_custom_type_script = "uid://bvodbph1ufiow"
+
+[sub_resource type="Resource" id="Resource_eh4fw"]
+script = ExtResource("3_dkpn3")
+metadata/_custom_type_script = "uid://bvodbph1ufiow"
+
+[sub_resource type="Resource" id="Resource_3le4n"]
+script = ExtResource("3_dkpn3")
+metadata/_custom_type_script = "uid://bvodbph1ufiow"
+
+[node name="Cell" type="Area2D" unique_id=926780219 node_paths=PackedStringArray("slots")]
+script = ExtResource("1_5gda0")
+cell_data = SubResource("Resource_oou56")
+slots = [NodePath("Slots/Slot"), NodePath("Slots/Slot2"), NodePath("Slots/Slot3"), NodePath("Slots/Slot4"), NodePath("Slots/Slot5"), NodePath("Slots/Slot6")]
+
+[node name="Polygon2D" type="Polygon2D" parent="." unique_id=706958791]
+texture_filter = 1
+texture_repeat = 2
+texture = ExtResource("4_38pf6")
+polygon = PackedVector2Array(-30.762794, -95.15067, -27.021053, -96.28013, -23.238035, -97.262505, -19.419518, -98.09629, -15.571332, -98.78023, -11.699361, -99.31326, -7.809517, -99.694595, -3.9077435, -99.923615, 6.1230318e-15, -100, 3.9077435, -99.923615, 7.809517, -99.694595, 11.699361, -99.31326, 15.571332, -98.78023, 19.419518, -98.09629, 23.238035, -97.262505, 27.021053, -96.28013, 30.762794, -95.15067, 107.37405, -280.12643, 94.449234, -284.74435, 81.32672, -288.7663, 68.034, -292.1838, 54.59887, -294.98978, 41.04946, -297.17828, 27.414135, -298.7448, 13.721427, -299.68604, 1.8369095e-14, -300, -13.721427, -299.68604, -27.414135, -298.7448, -41.04946, -297.17828, -54.59887, -294.98978, -68.034, -292.1838, -81.32672, -288.7663, -94.449234, -284.74435, -107.37405, -280.12643)
+uv = PackedVector2Array(-30.762794, -95.15067, -27.021053, -96.28013, -23.238035, -97.262505, -19.419518, -98.09629, -15.571332, -98.78023, -11.699361, -99.31326, -7.809517, -99.694595, -3.9077435, -99.923615, 6.1230318e-15, -100, 3.9077435, -99.923615, 7.809517, -99.694595, 11.699361, -99.31326, 15.571332, -98.78023, 19.419518, -98.09629, 23.238035, -97.262505, 27.021053, -96.28013, 30.762794, -95.15067, 107.37405, -280.12643, 94.449234, -284.74435, 81.32672, -288.7663, 68.034, -292.1838, 54.59887, -294.98978, 41.04946, -297.17828, 27.414135, -298.7448, 13.721427, -299.68604, 1.8369095e-14, -300, -13.721427, -299.68604, -27.414135, -298.7448, -41.04946, -297.17828, -54.59887, -294.98978, -68.034, -292.1838, -81.32672, -288.7663, -94.449234, -284.74435, -107.37405, -280.12643)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=1591696243]
+visible = false
+polygon = PackedVector2Array(-30.762794, -95.15067, -27.021053, -96.28013, -23.238035, -97.262505, -19.419518, -98.09629, -15.571332, -98.78023, -11.699361, -99.31326, -7.809517, -99.694595, -3.9077435, -99.923615, 6.1230318e-15, -100, 3.9077435, -99.923615, 7.809517, -99.694595, 11.699361, -99.31326, 15.571332, -98.78023, 19.419518, -98.09629, 23.238035, -97.262505, 27.021053, -96.28013, 30.762794, -95.15067, 107.37405, -280.12643, 94.449234, -284.74435, 81.32672, -288.7663, 68.034, -292.1838, 54.59887, -294.98978, 41.04946, -297.17828, 27.414135, -298.7448, 13.721427, -299.68604, 1.8369095e-14, -300, -13.721427, -299.68604, -27.414135, -298.7448, -41.04946, -297.17828, -54.59887, -294.98978, -68.034, -292.1838, -81.32672, -288.7663, -94.449234, -284.74435, -107.37405, -280.12643)
+
+[node name="Slots" type="Node2D" parent="." unique_id=373468658]
+
+[node name="Slot" type="Node2D" parent="Slots" unique_id=1860804502]
+script = ExtResource("5_vf1yb")
+slot_data = SubResource("Resource_ea0e1")
+metadata/_custom_type_script = "uid://b24jxv16clvge"
+
+[node name="Slot2" type="Node2D" parent="Slots" unique_id=623676619]
+script = ExtResource("5_vf1yb")
+slot_data = SubResource("Resource_viciw")
+metadata/_custom_type_script = "uid://b24jxv16clvge"
+
+[node name="Slot3" type="Node2D" parent="Slots" unique_id=1068301286]
+script = ExtResource("5_vf1yb")
+slot_data = SubResource("Resource_4yio3")
+metadata/_custom_type_script = "uid://b24jxv16clvge"
+
+[node name="Slot4" type="Node2D" parent="Slots" unique_id=703030967]
+script = ExtResource("5_vf1yb")
+slot_data = SubResource("Resource_l2k4n")
+metadata/_custom_type_script = "uid://b24jxv16clvge"
+
+[node name="Slot5" type="Node2D" parent="Slots" unique_id=1874643732]
+script = ExtResource("5_vf1yb")
+slot_data = SubResource("Resource_eh4fw")
+metadata/_custom_type_script = "uid://b24jxv16clvge"
+
+[node name="Slot6" type="Node2D" parent="Slots" unique_id=318722863]
+script = ExtResource("5_vf1yb")
+slot_data = SubResource("Resource_3le4n")
+metadata/_custom_type_script = "uid://b24jxv16clvge"
