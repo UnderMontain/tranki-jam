@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://dv6fk35y0acj3"]
+
+[ext_resource type="Script" uid="uid://rdsd5ylw456s" path="res://scene/main.gd" id="1_itxqv"]
+
+[node name="Main" type="Node" unique_id=1613906853 node_paths=PackedStringArray("scene_container")]
+script = ExtResource("1_itxqv")
+scene_container = NodePath("SceneContainer")
+
+[node name="SceneContainer" type="Node" parent="." unique_id=1707837773]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=188168404]
+
+[node name="Panel" type="Panel" parent="CanvasLayer" unique_id=2065963441]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
