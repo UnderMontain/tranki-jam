@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Tranki-jam"
-run/main_scene="uid://dh0ogti1gkct1"
+run/main_scene="uid://dv6fk35y0acj3"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
