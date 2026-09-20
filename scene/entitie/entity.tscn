@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://dmlfawmrtfoqa"]
+
+[ext_resource type="Script" uid="uid://dn8qnp8gah3wh" path="res://scene/entitie/entity.gd" id="1_betu4"]
+
+[node name="Entity" type="Node2D" unique_id=1086409108]
+script = ExtResource("1_betu4")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1343147487]
+position = Vector2(0, -15)
+scale = Vector2(1.5, 1.5)
