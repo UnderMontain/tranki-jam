@@ -1,18 +1,11 @@
 [gd_resource type="Resource" script_class="SlotObjectData" format=3 uid="uid://c2c1fulic0kgs"]
 
 [ext_resource type="Script" uid="uid://pvkpd8qs0t03" path="res://resource/slot_object_data.gd" id="1_o3coj"]
-
-[sub_resource type="Gradient" id="Gradient_o3coj"]
-offsets = PackedFloat32Array(1)
-colors = PackedColorArray(1, 1, 1, 1)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_o3coj"]
-gradient = SubResource("Gradient_o3coj")
-width = 32
+[ext_resource type="Texture2D" uid="uid://b3e4x6sj1qalh" path="res://asset/sprite/tree.png" id="2_1cjrp"]
 
 [resource]
 script = ExtResource("1_o3coj")
 id = "tree"
 type = 0
-texture_view = SubResource("GradientTexture2D_o3coj")
+texture_view = ExtResource("2_1cjrp")
 metadata/_custom_type_script = "uid://pvkpd8qs0t03"
