@@ -6,6 +6,7 @@
 
 [resource]
 script = ExtResource("2_il4bj")
+id = "forest"
 texture_base = ExtResource("3_0quj0")
 base_slot_object = ExtResource("1_il4bj")
 metadata/_custom_type_script = "uid://d3ud1qewel5nq"
