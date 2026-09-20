@@ -1,34 +1,94 @@
 [gd_scene format=3 uid="uid://buhlh1kuo37wx"]
 
-[ext_resource type="Script" uid="uid://djdy7ndsw4k03" path="res://scene/level/level.gd" id="1_36wlx"]
-[ext_resource type="PackedScene" uid="uid://bwln4i6xq20ee" path="res://scene/level/cell.tscn" id="1_s4405"]
+[ext_resource type="Script" uid="uid://djdy7ndsw4k03" path="res://scene/level/level.gd" id="1_plauu"]
+[ext_resource type="PackedScene" uid="uid://bwln4i6xq20ee" path="res://scene/level/cell.tscn" id="2_dcgxc"]
+[ext_resource type="Script" uid="uid://d3ud1qewel5nq" path="res://resource/terrain_data.gd" id="2_plauu"]
+[ext_resource type="Resource" uid="uid://c2c1fulic0kgs" path="res://data/object/tree.tres" id="3_dcgxc"]
+[ext_resource type="Script" uid="uid://bts1ec0cn0ryr" path="res://util/circle.gd" id="5_dcgxc"]
+[ext_resource type="Texture2D" uid="uid://ckmc4iooxnl07" path="res://asset/sprite/Grass_07_basecolor.png" id="5_yrl12"]
+
+[sub_resource type="Resource" id="Resource_n6afj"]
+script = ExtResource("2_plauu")
+texture_base = ExtResource("5_yrl12")
+base_slot_object = ExtResource("3_dcgxc")
+metadata/_custom_type_script = "uid://d3ud1qewel5nq"
+
+[sub_resource type="Resource" id="Resource_xfrsa"]
+script = ExtResource("2_plauu")
+texture_base = ExtResource("5_yrl12")
+base_slot_object = ExtResource("3_dcgxc")
+metadata/_custom_type_script = "uid://d3ud1qewel5nq"
+
+[sub_resource type="Resource" id="Resource_yrl12"]
+script = ExtResource("2_plauu")
+texture_base = ExtResource("5_yrl12")
+base_slot_object = ExtResource("3_dcgxc")
+metadata/_custom_type_script = "uid://d3ud1qewel5nq"
+
+[sub_resource type="Resource" id="Resource_cqsgc"]
+script = ExtResource("2_plauu")
+texture_base = ExtResource("5_yrl12")
+base_slot_object = ExtResource("3_dcgxc")
+metadata/_custom_type_script = "uid://d3ud1qewel5nq"
+
+[sub_resource type="Resource" id="Resource_gavly"]
+script = ExtResource("2_plauu")
+texture_base = ExtResource("5_yrl12")
+base_slot_object = ExtResource("3_dcgxc")
+metadata/_custom_type_script = "uid://d3ud1qewel5nq"
+
+[sub_resource type="Resource" id="Resource_bgstj"]
+script = ExtResource("2_plauu")
+texture_base = ExtResource("5_yrl12")
+base_slot_object = ExtResource("3_dcgxc")
+metadata/_custom_type_script = "uid://d3ud1qewel5nq"
+
+[sub_resource type="Resource" id="Resource_nngl3"]
+script = ExtResource("2_plauu")
+texture_base = ExtResource("5_yrl12")
+base_slot_object = ExtResource("3_dcgxc")
+metadata/_custom_type_script = "uid://d3ud1qewel5nq"
+
+[sub_resource type="Resource" id="Resource_jewbg"]
+script = ExtResource("2_plauu")
+texture_base = ExtResource("5_yrl12")
+base_slot_object = ExtResource("3_dcgxc")
+metadata/_custom_type_script = "uid://d3ud1qewel5nq"
 
 [node name="Level" type="Node2D" unique_id=1529466255 node_paths=PackedStringArray("cells", "camera")]
-script = ExtResource("1_36wlx")
-cells = [NodePath("Area2D"), NodePath("Area2D2"), NodePath("Area2D3"), NodePath("Area2D4"), NodePath("Area2D5"), NodePath("Area2D6"), NodePath("Area2D7"), NodePath("Area2D8")]
+script = ExtResource("1_plauu")
+terrains = Array[ExtResource("2_plauu")]([SubResource("Resource_n6afj"), SubResource("Resource_xfrsa"), SubResource("Resource_yrl12"), SubResource("Resource_cqsgc"), SubResource("Resource_gavly"), SubResource("Resource_bgstj"), SubResource("Resource_nngl3"), SubResource("Resource_jewbg")])
+cells = [NodePath("Cell"), NodePath("Cell2"), NodePath("Cell3"), NodePath("Cell4"), NodePath("Cell5"), NodePath("Cell6"), NodePath("Cell7"), NodePath("Cell8")]
 camera = NodePath("Camera2D")
 
-[node name="Area2D" parent="." unique_id=926780219 instance=ExtResource("1_s4405")]
+[node name="Entitis" type="Node2D" parent="." unique_id=784626993]
 
-[node name="Area2D2" parent="." unique_id=2012715142 instance=ExtResource("1_s4405")]
+[node name="Cell" parent="." unique_id=926780219 instance=ExtResource("2_dcgxc")]
+
+[node name="Cell2" parent="." unique_id=2089692501 instance=ExtResource("2_dcgxc")]
 rotation = 0.7853982
 
-[node name="Area2D3" parent="." unique_id=1821421313 instance=ExtResource("1_s4405")]
+[node name="Cell3" parent="." unique_id=580065015 instance=ExtResource("2_dcgxc")]
 rotation = 1.5707964
 
-[node name="Area2D4" parent="." unique_id=1171720260 instance=ExtResource("1_s4405")]
+[node name="Cell4" parent="." unique_id=217928913 instance=ExtResource("2_dcgxc")]
 rotation = 2.3561945
 
-[node name="Area2D5" parent="." unique_id=1651366398 instance=ExtResource("1_s4405")]
+[node name="Cell5" parent="." unique_id=995267621 instance=ExtResource("2_dcgxc")]
 rotation = 3.1415927
 
-[node name="Area2D6" parent="." unique_id=1996286863 instance=ExtResource("1_s4405")]
+[node name="Cell6" parent="." unique_id=637868210 instance=ExtResource("2_dcgxc")]
 rotation = 3.9269907
 
-[node name="Area2D7" parent="." unique_id=290245229 instance=ExtResource("1_s4405")]
+[node name="Cell7" parent="." unique_id=1926141839 instance=ExtResource("2_dcgxc")]
 rotation = 4.712389
 
-[node name="Area2D8" parent="." unique_id=137659601 instance=ExtResource("1_s4405")]
+[node name="Cell8" parent="." unique_id=776954295 instance=ExtResource("2_dcgxc")]
 rotation = 5.497787
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1025363221]
+
+[node name="NextWave" type="Node2D" parent="." unique_id=627150695]
+script = ExtResource("5_dcgxc")
+radius = 65
+metadata/_custom_type_script = "uid://bts1ec0cn0ryr"
