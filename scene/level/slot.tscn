@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://bf5mn5nk2v3be"]
+
+[ext_resource type="Script" uid="uid://b24jxv16clvge" path="res://scene/level/slot.gd" id="1_1awkl"]
+
+[node name="Slot" type="Node2D" unique_id=727165449]
+z_index = 1
+script = ExtResource("1_1awkl")
+metadata/_custom_type_script = "uid://b24jxv16clvge"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=600216753]
+position = Vector2(0, -32)
