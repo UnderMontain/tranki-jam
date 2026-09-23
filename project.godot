@@ -28,6 +28,9 @@ InputManager="*uid://dprbfy8yy1xj0"
 
 [display]
 
+window/size/viewport_width=420
+window/size/viewport_height=240
+window/size/mode=3
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
