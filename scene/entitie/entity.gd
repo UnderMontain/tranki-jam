@@ -32,4 +32,9 @@ func hops():
 
 
 func move_to_next_cell(cell: Cell):
-	global_position = cell.polygon_2d.global_position
+	area_movement = cell.enemy_circle
+	tween.kill()
+	tween = create_tween()
+	tween.tween_property(self, "global_position", area_movement.get_random_point(), randf_range(2,3.5))
+	tween.kill()
+	idle_state()
