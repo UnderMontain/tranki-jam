@@ -1,38 +1,59 @@
 [gd_scene format=3 uid="uid://bwln4i6xq20ee"]
 
 [ext_resource type="Script" uid="uid://dvnnf568t4is1" path="res://scene/level/cell.gd" id="1_5gda0"]
+[ext_resource type="Script" uid="uid://bts1ec0cn0ryr" path="res://util/circle.gd" id="2_4o84w"]
+[ext_resource type="Texture2D" uid="uid://bthebkhm0re7t" path="res://asset/sprite/brick.png" id="4_5gda0"]
 [ext_resource type="PackedScene" uid="uid://bf5mn5nk2v3be" path="res://scene/level/slot.tscn" id="5_vf1yb"]
 
 [node name="Cell" type="Area2D" unique_id=926780219 node_paths=PackedStringArray("slots")]
+y_sort_enabled = true
 script = ExtResource("1_5gda0")
 slots = [NodePath("Slots/Slot"), NodePath("Slots/Slot2"), NodePath("Slots/Slot3"), NodePath("Slots/Slot4"), NodePath("Slots/Slot5"), NodePath("Slots/Slot6")]
 
+[node name="Slots" type="Node2D" parent="." unique_id=373468658]
+y_sort_enabled = true
+
+[node name="Slot" parent="Slots" unique_id=727165449 instance=ExtResource("5_vf1yb")]
+position = Vector2(0, -93)
+
+[node name="Slot2" parent="Slots" unique_id=1385342329 instance=ExtResource("5_vf1yb")]
+position = Vector2(0, -46)
+
+[node name="Slot3" parent="Slots" unique_id=25814957 instance=ExtResource("5_vf1yb")]
+position = Vector2(-11, -60)
+
+[node name="Slot4" parent="Slots" unique_id=1154794858 instance=ExtResource("5_vf1yb")]
+position = Vector2(10, -60)
+
+[node name="Slot5" parent="Slots" unique_id=1638208729 instance=ExtResource("5_vf1yb")]
+position = Vector2(-20, -87)
+
+[node name="Slot6" parent="Slots" unique_id=860827791 instance=ExtResource("5_vf1yb")]
+position = Vector2(21, -88)
+
 [node name="Polygon2D" type="Polygon2D" parent="." unique_id=706958791]
-texture_filter = 1
+z_index = -1
 texture_repeat = 2
-polygon = PackedVector2Array(-30.762794, -95.15067, -27.021053, -96.28013, -23.238035, -97.262505, -19.419518, -98.09629, -15.571332, -98.78023, -11.699361, -99.31326, -7.809517, -99.694595, -3.9077435, -99.923615, 6.1230318e-15, -100, 3.9077435, -99.923615, 7.809517, -99.694595, 11.699361, -99.31326, 15.571332, -98.78023, 19.419518, -98.09629, 23.238035, -97.262505, 27.021053, -96.28013, 30.762794, -95.15067, 107.37405, -280.12643, 94.449234, -284.74435, 81.32672, -288.7663, 68.034, -292.1838, 54.59887, -294.98978, 41.04946, -297.17828, 27.414135, -298.7448, 13.721427, -299.68604, 1.8369095e-14, -300, -13.721427, -299.68604, -27.414135, -298.7448, -41.04946, -297.17828, -54.59887, -294.98978, -68.034, -292.1838, -81.32672, -288.7663, -94.449234, -284.74435, -107.37405, -280.12643)
-uv = PackedVector2Array(-30.762794, -95.15067, -27.021053, -96.28013, -23.238035, -97.262505, -19.419518, -98.09629, -15.571332, -98.78023, -11.699361, -99.31326, -7.809517, -99.694595, -3.9077435, -99.923615, 6.1230318e-15, -100, 3.9077435, -99.923615, 7.809517, -99.694595, 11.699361, -99.31326, 15.571332, -98.78023, 19.419518, -98.09629, 23.238035, -97.262505, 27.021053, -96.28013, 30.762794, -95.15067, 107.37405, -280.12643, 94.449234, -284.74435, 81.32672, -288.7663, 68.034, -292.1838, 54.59887, -294.98978, 41.04946, -297.17828, 27.414135, -298.7448, 13.721427, -299.68604, 1.8369095e-14, -300, -13.721427, -299.68604, -27.414135, -298.7448, -41.04946, -297.17828, -54.59887, -294.98978, -68.034, -292.1838, -81.32672, -288.7663, -94.449234, -284.74435, -107.37405, -280.12643)
+polygon = PackedVector2Array(-8.977725, -32.10158, -6.7700467, -32.638588, -4.530915, -33.023956, -2.2707322, -33.2559, 2.0410106e-15, -33.333332, 2.2707322, -33.2559, 4.530915, -33.023956, 6.7700467, -32.638588, 8.977725, -32.10158, 34.5432, -93.844376, 26.145014, -96.5217, 17.543692, -98.449066, 8.806056, -99.61151, 6.1230318e-15, -100, -8.806056, -99.61151, -17.543692, -98.449066, -26.145014, -96.5217, -34.5432, -93.844376)
+uv = PackedVector2Array(-8.977725, -32.10158, -6.7700467, -32.638588, -4.530915, -33.023956, -2.2707322, -33.2559, 2.0410106e-15, -33.333332, 2.2707322, -33.2559, 4.530915, -33.023956, 6.7700467, -32.638588, 8.977725, -32.10158, 34.5432, -93.844376, 26.145014, -96.5217, 17.543692, -98.449066, 8.806056, -99.61151, 6.1230318e-15, -100, -8.806056, -99.61151, -17.543692, -98.449066, -26.145014, -96.5217, -34.5432, -93.844376)
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=1591696243]
 visible = false
-polygon = PackedVector2Array(-30.762794, -95.15067, -27.021053, -96.28013, -23.238035, -97.262505, -19.419518, -98.09629, -15.571332, -98.78023, -11.699361, -99.31326, -7.809517, -99.694595, -3.9077435, -99.923615, 6.1230318e-15, -100, 3.9077435, -99.923615, 7.809517, -99.694595, 11.699361, -99.31326, 15.571332, -98.78023, 19.419518, -98.09629, 23.238035, -97.262505, 27.021053, -96.28013, 30.762794, -95.15067, 107.37405, -280.12643, 94.449234, -284.74435, 81.32672, -288.7663, 68.034, -292.1838, 54.59887, -294.98978, 41.04946, -297.17828, 27.414135, -298.7448, 13.721427, -299.68604, 1.8369095e-14, -300, -13.721427, -299.68604, -27.414135, -298.7448, -41.04946, -297.17828, -54.59887, -294.98978, -68.034, -292.1838, -81.32672, -288.7663, -94.449234, -284.74435, -107.37405, -280.12643)
+polygon = PackedVector2Array(-8.977725, -32.10158, -6.7700467, -32.638588, -4.530915, -33.023956, -2.2707322, -33.2559, 2.0410106e-15, -33.333332, 2.2707322, -33.2559, 4.530915, -33.023956, 6.7700467, -32.638588, 8.977725, -32.10158, 34.5432, -93.844376, 26.145014, -96.5217, 17.543692, -98.449066, 8.806056, -99.61151, 6.1230318e-15, -100, -8.806056, -99.61151, -17.543692, -98.449066, -26.145014, -96.5217, -34.5432, -93.844376)
 
-[node name="Slots" type="Node2D" parent="." unique_id=373468658]
+[node name="Circle" type="Node2D" parent="." unique_id=2060232726]
+visible = false
+position = Vector2(0, -78)
+script = ExtResource("2_4o84w")
+radius = 5
 
-[node name="Slot" parent="Slots" unique_id=727165449 instance=ExtResource("5_vf1yb")]
-position = Vector2(-25, -124)
+[node name="Line2D" type="Line2D" parent="." unique_id=633557480]
+z_index = -1
+points = PackedVector2Array(-9, -32, -35, -94, -25, -97, -14, -99, -6, -100, 0, -100, 6, -100, 12, -99, 20, -98, 27, -96, 34, -94, 9, -32, 3, -33, -4, -33)
+closed = true
+width = 1.0
+texture = ExtResource("4_5gda0")
+texture_mode = 1
 
-[node name="Slot2" parent="Slots" unique_id=1385342329 instance=ExtResource("5_vf1yb")]
-position = Vector2(30, -148)
-
-[node name="Slot3" parent="Slots" unique_id=25814957 instance=ExtResource("5_vf1yb")]
-position = Vector2(-40, -181)
-
-[node name="Slot4" parent="Slots" unique_id=1154794858 instance=ExtResource("5_vf1yb")]
-position = Vector2(43, -208)
-
-[node name="Slot5" parent="Slots" unique_id=1638208729 instance=ExtResource("5_vf1yb")]
-position = Vector2(-62, -251)
-
-[node name="Slot6" parent="Slots" unique_id=860827791 instance=ExtResource("5_vf1yb")]
-position = Vector2(54, -263)
+[node name="Marker2D" type="Marker2D" parent="." unique_id=1034255487]
+position = Vector2(0, -69)

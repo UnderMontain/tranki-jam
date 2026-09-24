@@ -4,7 +4,9 @@ class_name Cell
 @export var cell_data: CellData
 @export var slots: Array[Slot]
 
+@onready var enemy_circle: Circle = $Circle
 @onready var polygon_2d: Polygon2D = $Polygon2D
+@onready var center_cell: Marker2D = $Marker2D
 
 func _ready() -> void:
 	cell_data = CellData.new()
@@ -15,6 +17,13 @@ func _ready() -> void:
 		count_slot += 1
 	
 	cell_data.update_terrain.connect(update_terrain)
+	input_event.connect(_on_click_cell)
 
 func update_terrain():
 	polygon_2d.texture = cell_data.terrain.texture_base
+	polygon_2d.texture_scale = Vector2(7,7)
+
+func _on_click_cell(viewport, event: InputEvent,shape_ind:int):
+	if event is InputEventMouseButton and event.is_pressed():
+		GameManager.select_cell(self)
+	
