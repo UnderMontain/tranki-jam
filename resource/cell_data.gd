@@ -19,4 +19,3 @@ func change_terrain(new_terrain: TerrainData):
 
 func add_enemy(enemy:EnemyData):
 	enemys.append(enemy)
-	enemy.changed
