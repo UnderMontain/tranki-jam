@@ -13,7 +13,7 @@ func setup(radius: float,inner_radius:float, start_angle: float, end_angle: floa
 	polygon.color = Color(randf(),randf(),randf())
 	
 
-func _get_slice_points(radius, inner_radius, start_angle, end_angle, segments := 16, offset := 16) -> PackedVector2Array:
+func _get_slice_points(radius, inner_radius, start_angle, end_angle, segments := 5, offset := 4) -> PackedVector2Array:
 	var pts = PackedVector2Array()
 
 	var half_gap_inner = (offset / 2.0) / inner_radius
@@ -24,12 +24,13 @@ func _get_slice_points(radius, inner_radius, start_angle, end_angle, segments :=
 	var inner_start = start_angle + half_gap_inner
 	var inner_end = end_angle - half_gap_inner
 	
+	for i in range(segments, -1, - 1):
+		var t = lerp(outer_start, outer_end, float(i) / segments)
+		pts.append(Vector2(cos(t), sin(t)) * radius)
+
 	for i in range(segments + 1):
 		var t = lerp(inner_start, inner_end, float(i) / segments)
 		pts.append(Vector2(cos(t), sin(t)) * inner_radius)
 
-	for i in range(segments, -1, - 1):
-		var t = lerp(outer_start, outer_end, float(i) / segments)
-		pts.append(Vector2(cos(t), sin(t)) * radius)
 	
 	return pts

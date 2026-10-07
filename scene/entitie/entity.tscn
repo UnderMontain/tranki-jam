@@ -3,9 +3,16 @@
 [ext_resource type="Script" uid="uid://dn8qnp8gah3wh" path="res://scene/entitie/entity.gd" id="1_betu4"]
 [ext_resource type="Texture2D" uid="uid://df1x71wcp6bi0" path="res://asset/sprite/enemy.png" id="2_ubrl2"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gkot8"]
+
 [node name="Entity" type="Node2D" unique_id=1086409108]
 scale = Vector2(0.25, 0.25)
 script = ExtResource("1_betu4")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1343147487]
 texture = ExtResource("2_ubrl2")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=313623607]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1270627872]
+shape = SubResource("RectangleShape2D_gkot8")

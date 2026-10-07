@@ -7,4 +7,4 @@ class_name Main
 func _ready() -> void:
 	SceneManager.fade_panel = panel
 	SceneManager.scene_container = scene_container
-	GameManager.start_game()
+	SceneManager.change_scene("res://ui/main_menu/main_menu.tscn")

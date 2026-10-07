@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://fjdq6l6n7v5s"]
+
+[ext_resource type="Script" uid="uid://cq77whf376tkk" path="res://scene/level/floating_text.gd" id="1_sfmuk"]
+[ext_resource type="FontFile" uid="uid://cryh1auphqrwk" path="res://asset/font/Matcha Style.ttf" id="2_vs7n4"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_vs7n4"]
+font = ExtResource("2_vs7n4")
+outline_size = 4
+outline_color = Color(0, 0, 0, 1)
+
+[node name="FloatingText" type="Node2D" unique_id=781875988]
+scale = Vector2(0.2, 0.2)
+script = ExtResource("1_sfmuk")
+
+[node name="Label" type="Label" parent="." unique_id=273196179]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "2"
+label_settings = SubResource("LabelSettings_vs7n4")
+horizontal_alignment = 1
+vertical_alignment = 1

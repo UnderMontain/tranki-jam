@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="SlotObjectData" format=3 uid="uid://bwbvpyo0al1ir"]
+
+[ext_resource type="Script" uid="uid://pvkpd8qs0t03" path="res://resource/slot_object_data.gd" id="1_lq2ei"]
+[ext_resource type="Script" uid="uid://x1gs0j82ggt8" path="res://resource/resource_count.gd" id="1_w1rcm"]
+[ext_resource type="Texture2D" uid="uid://bpeea1e7iglth" path="res://asset/sprite/structure/Sprites13.png" id="3_jx3re"]
+
+[sub_resource type="Resource" id="Resource_w1rcm"]
+script = ExtResource("1_w1rcm")
+wheat = 1
+metadata/_custom_type_script = "uid://x1gs0j82ggt8"
+
+[resource]
+script = ExtResource("1_lq2ei")
+id = "wheat"
+name = "Wheat"
+can_generate_resource = true
+resource_generate = SubResource("Resource_w1rcm")
+texture_view = ExtResource("3_jx3re")
+is_alive = false
+metadata/_custom_type_script = "uid://pvkpd8qs0t03"

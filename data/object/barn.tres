@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="SlotObjectData" format=3 uid="uid://dw0desxyhon62"]
+
+[ext_resource type="Script" uid="uid://pvkpd8qs0t03" path="res://resource/slot_object_data.gd" id="1_ogot6"]
+[ext_resource type="Script" uid="uid://x1gs0j82ggt8" path="res://resource/resource_count.gd" id="1_qtrpk"]
+[ext_resource type="Texture2D" uid="uid://bs0lhulu6w1wg" path="res://asset/sprite/structure/Sprites6.png" id="3_c8kao"]
+
+[sub_resource type="Resource" id="Resource_qtrpk"]
+script = ExtResource("1_qtrpk")
+wood = 4
+stone = 4
+metadata/_custom_type_script = "uid://x1gs0j82ggt8"
+
+[sub_resource type="Resource" id="Resource_65a37"]
+script = ExtResource("1_qtrpk")
+wheat = 2
+metadata/_custom_type_script = "uid://x1gs0j82ggt8"
+
+[resource]
+script = ExtResource("1_ogot6")
+id = "barn"
+name = "Barn"
+can_generate_resource = true
+resource_generate = SubResource("Resource_65a37")
+texture_view = ExtResource("3_c8kao")
+hp_max = 10
+resource_cost = SubResource("Resource_qtrpk")
+metadata/_custom_type_script = "uid://pvkpd8qs0t03"

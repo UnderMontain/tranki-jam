@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://b6ojahgfgf756"]
+
+[ext_resource type="Script" uid="uid://mcrqkyi0hnto" path="res://scene/level/bubble.gd" id="1_gexmo"]
+[ext_resource type="Texture2D" uid="uid://c8fe6b4mdw8sl" path="res://asset/sprite/structure/Sprites1.png" id="2_1bjm5"]
+[ext_resource type="Texture2D" uid="uid://76ch78ttahsr" path="res://asset/sprite/circle.png" id="3_x5adg"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_t6j8s"]
+radius = 30.0
+
+[node name="Bubble" type="Area2D" unique_id=1359027180]
+z_index = 2
+script = ExtResource("1_gexmo")
+
+[node name="Image" type="Sprite2D" parent="." unique_id=1792612023]
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("2_1bjm5")
+
+[node name="Contour" type="Sprite2D" parent="." unique_id=1969798946]
+texture = ExtResource("3_x5adg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1981153186]
+shape = SubResource("CircleShape2D_t6j8s")

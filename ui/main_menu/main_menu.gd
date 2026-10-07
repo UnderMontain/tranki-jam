@@ -7,7 +7,7 @@ class_name MainMenu
 const DEFAULT_BUS_LAYOUT = preload("uid://bac5x2d05dil7")
 
 func _on_start_pressed():
-	GameManager.start_game()
+	GameManager.load_level()
 
 func _on_option_pressed():
 	opcion_menu.visible = !opcion_menu.visible

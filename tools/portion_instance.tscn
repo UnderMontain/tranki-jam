@@ -6,6 +6,7 @@
 script = ExtResource("1_a4xp5")
 
 [node name="Polygon2D" type="Polygon2D" parent="." unique_id=706958791]
+polygon = PackedVector2Array(0, 0, 34.5432, -93.844376, 26.145014, -96.5217, 17.543692, -98.449066, 8.806056, -99.61151, 6.1230318e-15, -100, -8.806056, -99.61151, -17.543692, -98.449066, -26.145014, -96.5217, -34.5432, -93.844376)
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=1591696243]
 

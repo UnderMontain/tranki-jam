@@ -1,13 +1,19 @@
 [gd_scene format=3 uid="uid://bf5mn5nk2v3be"]
 
 [ext_resource type="Script" uid="uid://b24jxv16clvge" path="res://scene/level/slot.gd" id="1_1awkl"]
-[ext_resource type="Texture2D" uid="uid://cgney4kvcm6ay" path="res://asset/sprite/prueba.png" id="2_1awkl"]
+[ext_resource type="Texture2D" uid="uid://c8fe6b4mdw8sl" path="res://asset/sprite/structure/Sprites1.png" id="2_1awkl"]
 
-[node name="Slot" type="Node2D" unique_id=727165449]
-scale = Vector2(0.25, 0.25)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gkot8"]
+size = Vector2(94, 94)
+
+[node name="Slot" type="Area2D" unique_id=1293540492]
+scale = Vector2(0.15, 0.15)
+monitoring = false
+monitorable = false
 script = ExtResource("1_1awkl")
-metadata/_custom_type_script = "uid://b24jxv16clvge"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=600216753]
-position = Vector2(0, -8)
 texture = ExtResource("2_1awkl")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=488352565]
+shape = SubResource("RectangleShape2D_gkot8")

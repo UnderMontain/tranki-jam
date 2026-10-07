@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="TerrainData" format=3 uid="uid://chbyxybdv62yj"]
+
+[ext_resource type="Script" uid="uid://d3ud1qewel5nq" path="res://resource/terrain_data.gd" id="1_a1yax"]
+[ext_resource type="Resource" uid="uid://kn6gkh85kdpt" path="res://data/object/rock.tres" id="1_miy6p"]
+
+[resource]
+script = ExtResource("1_a1yax")
+id = "rock_field"
+base_slot_object = ExtResource("1_miy6p")
+metadata/_custom_type_script = "uid://d3ud1qewel5nq"

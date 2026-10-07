@@ -5,7 +5,7 @@
 
 [resource]
 script = ExtResource("1_7u4v3")
-hp = 5
-damage = 1
+hp_max = 10
+damage_base = 2
 texture = ExtResource("2_c530e")
 metadata/_custom_type_script = "uid://d1vshk1a4wsxm"

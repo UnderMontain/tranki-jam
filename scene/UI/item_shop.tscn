@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://06lkof7iw0d1"]
+
+[ext_resource type="Texture2D" uid="uid://c8fe6b4mdw8sl" path="res://asset/sprite/structure/Sprites1.png" id="1_daol1"]
+[ext_resource type="Script" uid="uid://gkjiqux3fdn6" path="res://scene/UI/item_shop.gd" id="1_whxxt"]
+[ext_resource type="FontFile" uid="uid://cryh1auphqrwk" path="res://asset/font/Matcha Style.ttf" id="3_j3gix"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_gkot8"]
+font = ExtResource("3_j3gix")
+font_size = 4
+
+[node name="ItemShop" type="Button" unique_id=876495303]
+custom_minimum_size = Vector2(20, 20)
+offset_right = 20.0
+offset_bottom = 20.0
+script = ExtResource("1_whxxt")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1880064202]
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 0
+offset_right = 19.0
+offset_bottom = 19.0
+texture = ExtResource("1_daol1")
+expand_mode = 4
+stretch_mode = 5
+
+[node name="MarginContainer" type="MarginContainer" parent="TextureRect" unique_id=103455847]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 1
+theme_override_constants/margin_top = 1
+theme_override_constants/margin_right = 1
+theme_override_constants/margin_bottom = 1
+
+[node name="Label" type="Label" parent="TextureRect/MarginContainer" unique_id=937772546]
+layout_mode = 2
+size_flags_vertical = 0
+text = "x2"
+label_settings = SubResource("LabelSettings_gkot8")

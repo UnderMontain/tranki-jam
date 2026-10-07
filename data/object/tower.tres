@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="SlotObjectData" format=3 uid="uid://ckiglnogit70m"]
+
+[ext_resource type="Script" uid="uid://x1gs0j82ggt8" path="res://resource/resource_count.gd" id="1_adr34"]
+[ext_resource type="Script" uid="uid://pvkpd8qs0t03" path="res://resource/slot_object_data.gd" id="1_eegkn"]
+[ext_resource type="Texture2D" uid="uid://c8fe6b4mdw8sl" path="res://asset/sprite/structure/Sprites1.png" id="2_emqpq"]
+
+[sub_resource type="Resource" id="Resource_adr34"]
+script = ExtResource("1_adr34")
+wood = 1
+stone = 1
+metadata/_custom_type_script = "uid://x1gs0j82ggt8"
+
+[resource]
+script = ExtResource("1_eegkn")
+id = "tower"
+name = "Tower"
+can_attack = true
+texture_view = ExtResource("2_emqpq")
+hp_max = 10
+damage_base = 2
+resource_cost = SubResource("Resource_adr34")
+metadata/_custom_type_script = "uid://pvkpd8qs0t03"

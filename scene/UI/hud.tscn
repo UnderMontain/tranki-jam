@@ -1,0 +1,412 @@
+[gd_scene format=3 uid="uid://cba86hkilwbes"]
+
+[ext_resource type="Script" uid="uid://bnani6a5wnhba" path="res://scene/UI/hud.gd" id="1_etv88"]
+[ext_resource type="PackedScene" uid="uid://06lkof7iw0d1" path="res://scene/UI/item_shop.tscn" id="2_dmy3u"]
+[ext_resource type="Resource" uid="uid://ckiglnogit70m" path="res://data/object/tower.tres" id="3_18hx0"]
+[ext_resource type="Resource" uid="uid://bkwcj0lviphd7" path="res://data/object/tower_1v2.tres" id="4_te4bq"]
+[ext_resource type="Resource" uid="uid://cooetrcxk5k7m" path="res://data/object/tower_2v3.tres" id="5_ajon8"]
+[ext_resource type="Resource" uid="uid://dueqc8pmifrxj" path="res://data/object/lumberjack.tres" id="6_losl7"]
+[ext_resource type="Resource" uid="uid://d32ioj7cvqjtj" path="res://data/object/lumberjack_1v2.tres" id="7_ed61f"]
+[ext_resource type="FontFile" uid="uid://cryh1auphqrwk" path="res://asset/font/Matcha Style.ttf" id="8_ed61f"]
+[ext_resource type="Resource" uid="uid://b6y7s80qwurmo" path="res://data/object/lumberjack_2v3.tres" id="8_xs2iq"]
+[ext_resource type="Resource" uid="uid://dw0desxyhon62" path="res://data/object/barn.tres" id="9_gxr56"]
+[ext_resource type="Resource" uid="uid://cb2ipf65bdfmb" path="res://data/object/barn_1v2.tres" id="10_jofxh"]
+[ext_resource type="Resource" uid="uid://dex23bl74owvs" path="res://data/object/barn_2v3.tres" id="11_jofxh"]
+[ext_resource type="Resource" uid="uid://52tt4tnnlu6w" path="res://data/object/quarry.tres" id="12_odv4m"]
+[ext_resource type="Resource" uid="uid://c2crhov2v015" path="res://data/object/quarry_1v2.tres" id="13_mou2k"]
+[ext_resource type="Resource" uid="uid://corgnfkes6ojc" path="res://data/object/quarry_2v3.tres" id="14_r7o3o"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xe2mb"]
+bg_color = Color(0.42352942, 0.3372549, 0.44313726, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="LabelSettings" id="LabelSettings_gkot8"]
+font_size = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ed61f"]
+bg_color = Color(0.42352942, 0.3372549, 0.44313726, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+corner_detail = 6
+
+[sub_resource type="LabelSettings" id="LabelSettings_18hx0"]
+font = ExtResource("8_ed61f")
+font_size = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dkpn3"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.42352942, 0.3372549, 0.44313726, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+expand_margin_left = 1.0
+expand_margin_top = 1.0
+expand_margin_right = 1.0
+expand_margin_bottom = 1.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xs2iq"]
+bg_color = Color(0.87058824, 0.6392157, 0.54509807, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="LabelSettings" id="LabelSettings_ubrl2"]
+font = ExtResource("8_ed61f")
+font_size = 6
+
+[sub_resource type="LabelSettings" id="LabelSettings_odv4m"]
+font = ExtResource("8_ed61f")
+font_size = 6
+
+[node name="Hud" type="Control" unique_id=1504001207]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+script = ExtResource("1_etv88")
+
+[node name="ShopUI" type="Control" parent="." unique_id=473078433]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+
+[node name="PanelContainer" type="PanelContainer" parent="ShopUI" unique_id=124193242]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -40.0
+offset_top = -153.0
+offset_right = 40.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_xe2mb")
+
+[node name="MarginContainer" type="MarginContainer" parent="ShopUI/PanelContainer" unique_id=737401708]
+custom_minimum_size = Vector2(80, 0)
+layout_mode = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ShopUI/PanelContainer/MarginContainer" unique_id=1848648921]
+layout_mode = 2
+
+[node name="Hader" type="HBoxContainer" parent="ShopUI/PanelContainer/MarginContainer/VBoxContainer" unique_id=1816968342]
+layout_mode = 2
+
+[node name="Close" type="Button" parent="ShopUI/PanelContainer/MarginContainer/VBoxContainer/Hader" unique_id=1958482377]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("8_ed61f")
+theme_override_font_sizes/font_size = 3
+text = "X"
+flat = true
+
+[node name="Label" type="Label" parent="ShopUI/PanelContainer/MarginContainer/VBoxContainer/Hader" unique_id=1270396944]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Structure"
+label_settings = SubResource("LabelSettings_gkot8")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Minimize" type="Button" parent="ShopUI/PanelContainer/MarginContainer/VBoxContainer/Hader" unique_id=2060553542]
+layout_mode = 2
+theme_override_font_sizes/font_size = 3
+text = "▲"
+flat = true
+
+[node name="Content" type="VBoxContainer" parent="ShopUI/PanelContainer/MarginContainer/VBoxContainer" unique_id=1442261987]
+layout_mode = 2
+
+[node name="ShopGrid" type="HBoxContainer" parent="ShopUI/PanelContainer/MarginContainer/VBoxContainer/Content" unique_id=703973512]
+custom_minimum_size = Vector2(10, 10)
+layout_mode = 2
+alignment = 1
+
+[node name="ItemShop" parent="ShopUI/PanelContainer/MarginContainer/VBoxContainer/Content/ShopGrid" unique_id=876495303 instance=ExtResource("2_dmy3u")]
+layout_mode = 2
+item = ExtResource("3_18hx0")
+
+[node name="ItemShop2" parent="ShopUI/PanelContainer/MarginContainer/VBoxContainer/Content/ShopGrid" unique_id=94932615 instance=ExtResource("2_dmy3u")]
+layout_mode = 2
+item = ExtResource("4_te4bq")
+
+[node name="ItemShop3" parent="ShopUI/PanelContainer/MarginContainer/VBoxContainer/Content/ShopGrid" unique_id=1576525480 instance=ExtResource("2_dmy3u")]
+layout_mode = 2
+item = ExtResource("5_ajon8")
+
+[node name="HSeparator" type="HSeparator" parent="ShopUI/PanelContainer/MarginContainer/VBoxContainer/Content" unique_id=2033894961]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="ShopUI/PanelContainer/MarginContainer/VBoxContainer/Content" unique_id=1136604066]
+layout_mode = 2
+alignment = 1
+
+[node name="ItemShop" parent="ShopUI/PanelContainer/MarginContainer/VBoxContainer/Content/HBoxContainer" unique_id=37104444 instance=ExtResource("2_dmy3u")]
+layout_mode = 2
+item = ExtResource("6_losl7")
+
+[node name="ItemShop2" parent="ShopUI/PanelContainer/MarginContainer/VBoxContainer/Content/HBoxContainer" unique_id=1740457939 instance=ExtResource("2_dmy3u")]
+layout_mode = 2
+item = ExtResource("7_ed61f")
+
+[node name="ItemShop3" parent="ShopUI/PanelContainer/MarginContainer/VBoxContainer/Content/HBoxContainer" unique_id=1127852381 instance=ExtResource("2_dmy3u")]
+layout_mode = 2
+item = ExtResource("8_xs2iq")
+
+[node name="HSeparator2" type="HSeparator" parent="ShopUI/PanelContainer/MarginContainer/VBoxContainer/Content" unique_id=2127315897]
+layout_mode = 2
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="ShopUI/PanelContainer/MarginContainer/VBoxContainer/Content" unique_id=306438543]
+layout_mode = 2
+alignment = 1
+
+[node name="ItemShop" parent="ShopUI/PanelContainer/MarginContainer/VBoxContainer/Content/HBoxContainer2" unique_id=1917584616 instance=ExtResource("2_dmy3u")]
+layout_mode = 2
+item = ExtResource("9_gxr56")
+
+[node name="ItemShop2" parent="ShopUI/PanelContainer/MarginContainer/VBoxContainer/Content/HBoxContainer2" unique_id=1890342385 instance=ExtResource("2_dmy3u")]
+layout_mode = 2
+item = ExtResource("10_jofxh")
+
+[node name="ItemShop3" parent="ShopUI/PanelContainer/MarginContainer/VBoxContainer/Content/HBoxContainer2" unique_id=684159162 instance=ExtResource("2_dmy3u")]
+layout_mode = 2
+item = ExtResource("11_jofxh")
+
+[node name="HSeparator3" type="HSeparator" parent="ShopUI/PanelContainer/MarginContainer/VBoxContainer/Content" unique_id=871637830]
+layout_mode = 2
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="ShopUI/PanelContainer/MarginContainer/VBoxContainer/Content" unique_id=985937688]
+layout_mode = 2
+alignment = 1
+
+[node name="ItemShop" parent="ShopUI/PanelContainer/MarginContainer/VBoxContainer/Content/HBoxContainer3" unique_id=1422716759 instance=ExtResource("2_dmy3u")]
+layout_mode = 2
+item = ExtResource("12_odv4m")
+
+[node name="ItemShop2" parent="ShopUI/PanelContainer/MarginContainer/VBoxContainer/Content/HBoxContainer3" unique_id=1923200981 instance=ExtResource("2_dmy3u")]
+layout_mode = 2
+item = ExtResource("13_mou2k")
+
+[node name="ItemShop3" parent="ShopUI/PanelContainer/MarginContainer/VBoxContainer/Content/HBoxContainer3" unique_id=2054677121 instance=ExtResource("2_dmy3u")]
+layout_mode = 2
+item = ExtResource("14_r7o3o")
+
+[node name="Panel" type="PanelContainer" parent="." unique_id=348296356]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -49.570007
+offset_top = 5.0
+offset_right = -9.570007
+offset_bottom = 87.0
+grow_horizontal = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_ed61f")
+
+[node name="MarginContainer" type="MarginContainer" parent="Panel" unique_id=1734049935]
+layout_mode = 2
+theme_override_constants/margin_left = 3
+theme_override_constants/margin_top = 3
+theme_override_constants/margin_right = 3
+theme_override_constants/margin_bottom = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel/MarginContainer" unique_id=240099319]
+layout_mode = 2
+alignment = 1
+
+[node name="Wood" type="Label" parent="Panel/MarginContainer/VBoxContainer" unique_id=1182951352]
+layout_mode = 2
+text = "Wood"
+label_settings = SubResource("LabelSettings_18hx0")
+
+[node name="Stone" type="Label" parent="Panel/MarginContainer/VBoxContainer" unique_id=56405638]
+layout_mode = 2
+text = "Stone"
+label_settings = SubResource("LabelSettings_18hx0")
+
+[node name="Wheat" type="Label" parent="Panel/MarginContainer/VBoxContainer" unique_id=1374977367]
+layout_mode = 2
+text = "Wheat"
+label_settings = SubResource("LabelSettings_18hx0")
+
+[node name="HSeparator" type="HSeparator" parent="Panel/MarginContainer/VBoxContainer" unique_id=1199331508]
+layout_mode = 2
+
+[node name="Loop" type="Label" parent="Panel/MarginContainer/VBoxContainer" unique_id=1918474780]
+layout_mode = 2
+text = "cell"
+label_settings = SubResource("LabelSettings_18hx0")
+
+[node name="CurrentCell" type="Label" parent="Panel/MarginContainer/VBoxContainer" unique_id=1490135551]
+layout_mode = 2
+text = "loop"
+label_settings = SubResource("LabelSettings_18hx0")
+
+[node name="EnemyCount" type="Label" parent="Panel/MarginContainer/VBoxContainer" unique_id=690760638]
+layout_mode = 2
+text = "Enemy"
+label_settings = SubResource("LabelSettings_18hx0")
+
+[node name="Help" type="Button" parent="." unique_id=2077184973]
+layout_mode = 0
+offset_left = 371.0
+offset_top = 93.0
+offset_right = 379.0
+offset_bottom = 101.0
+theme_override_fonts/font = ExtResource("8_ed61f")
+text = "?"
+flat = true
+
+[node name="ActionButton" type="VBoxContainer" parent="." unique_id=319913924]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 111.44
+offset_top = -31.0
+offset_right = 146.44003
+offset_bottom = 31.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Next" type="Button" parent="ActionButton" unique_id=974701249]
+layout_mode = 2
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("8_ed61f")
+theme_override_font_sizes/font_size = 8
+theme_override_styles/normal = SubResource("StyleBoxFlat_dkpn3")
+text = "Next"
+
+[node name="Shop" type="Button" parent="ActionButton" unique_id=920967095]
+layout_mode = 2
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("8_ed61f")
+theme_override_font_sizes/font_size = 8
+theme_override_styles/normal = SubResource("StyleBoxFlat_dkpn3")
+text = "Shop"
+
+[node name="Gather" type="Button" parent="ActionButton" unique_id=311205412]
+layout_mode = 2
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("8_ed61f")
+theme_override_font_sizes/font_size = 8
+theme_override_styles/normal = SubResource("StyleBoxFlat_dkpn3")
+text = "Gather"
+
+[node name="InfoPanel" type="PanelContainer" parent="." unique_id=463942868]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_xs2iq")
+
+[node name="MarginContainer" type="MarginContainer" parent="InfoPanel" unique_id=198288260]
+layout_mode = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 2
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 2
+
+[node name="Label" type="Label" parent="InfoPanel/MarginContainer" unique_id=1496651298]
+layout_mode = 2
+label_settings = SubResource("LabelSettings_ubrl2")
+
+[node name="GameOver" type="PanelContainer" parent="." unique_id=580545587]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -21.0
+offset_top = -20.0
+offset_right = 21.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_xs2iq")
+
+[node name="MarginContainer" type="MarginContainer" parent="GameOver" unique_id=1314878098]
+layout_mode = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 2
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 2
+
+[node name="Label" type="Label" parent="GameOver/MarginContainer" unique_id=402480710]
+layout_mode = 2
+text = "GAME OVER"
+label_settings = SubResource("LabelSettings_ubrl2")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=172785530]
+custom_maximum_size = Vector2(300, 190)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -150.0
+offset_top = -105.0
+offset_right = 150.0
+offset_bottom = 105.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ed61f")
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer" unique_id=529282540]
+layout_mode = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 2
+theme_override_constants/margin_right = 2
+theme_override_constants/margin_bottom = 2
+
+[node name="Label" type="Label" parent="PanelContainer/MarginContainer" unique_id=1013294705]
+layout_mode = 2
+text = "Prevents the number of enemies on the map from exceeding the allowed limit.
+
+Press the Q key to view all cells.
+
+You can only build on the cell indicated by the arrow.
+
+The shop separates the different structures:
+
+Towers and their upgrades can only be placed in the three slots closest to the center of the circle.
+
+Resource structures can only be placed in the available slots along the edge of the circle.
+
+Each loop, an enemy will be added to the marked cells.
+
+Each time you move to another cell or resources are generated, the enemies and towers on each cell engage in combat.
+
+"
+label_settings = SubResource("LabelSettings_odv4m")
+autowrap_mode = 2

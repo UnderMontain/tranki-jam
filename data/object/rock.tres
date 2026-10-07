@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="SlotObjectData" format=3 uid="uid://kn6gkh85kdpt"]
+
+[ext_resource type="Script" uid="uid://x1gs0j82ggt8" path="res://resource/resource_count.gd" id="1_a4d4f"]
+[ext_resource type="Script" uid="uid://pvkpd8qs0t03" path="res://resource/slot_object_data.gd" id="1_x0h73"]
+[ext_resource type="Texture2D" uid="uid://5khqwep4pded" path="res://asset/sprite/structure/Sprites9.png" id="2_i8b7f"]
+
+[sub_resource type="Resource" id="Resource_dkpn3"]
+script = ExtResource("1_a4d4f")
+stone = 1
+metadata/_custom_type_script = "uid://x1gs0j82ggt8"
+
+[resource]
+script = ExtResource("1_x0h73")
+id = "rock"
+name = "Rock"
+can_generate_resource = true
+resource_generate = SubResource("Resource_dkpn3")
+texture_view = ExtResource("2_i8b7f")
+is_alive = false
+metadata/_custom_type_script = "uid://pvkpd8qs0t03"

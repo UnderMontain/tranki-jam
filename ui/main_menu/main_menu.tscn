@@ -37,6 +37,7 @@ grow_vertical = 2
 text = "Start"
 
 [node name="Button2" type="Button" parent="Menu" unique_id=1728672718]
+visible = false
 custom_minimum_size = Vector2(124, 54)
 layout_mode = 1
 anchors_preset = 8

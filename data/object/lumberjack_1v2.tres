@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="SlotObjectData" format=3 uid="uid://d32ioj7cvqjtj"]
+
+[ext_resource type="Script" uid="uid://pvkpd8qs0t03" path="res://resource/slot_object_data.gd" id="1_6xeja"]
+[ext_resource type="Script" uid="uid://x1gs0j82ggt8" path="res://resource/resource_count.gd" id="1_qva67"]
+[ext_resource type="Texture2D" uid="uid://mao742725oii" path="res://asset/sprite/structure/Sprites8.png" id="3_kackp"]
+
+[sub_resource type="Resource" id="Resource_qva67"]
+script = ExtResource("1_qva67")
+wood = 6
+stone = 6
+metadata/_custom_type_script = "uid://x1gs0j82ggt8"
+
+[sub_resource type="Resource" id="Resource_bo5ci"]
+script = ExtResource("1_qva67")
+wood = 4
+metadata/_custom_type_script = "uid://x1gs0j82ggt8"
+
+[resource]
+script = ExtResource("1_6xeja")
+id = "lumberjack_1v2"
+name = "lumberjack v2"
+can_generate_resource = true
+resource_generate = SubResource("Resource_bo5ci")
+texture_view = ExtResource("3_kackp")
+hp_max = 20
+resource_cost = SubResource("Resource_qva67")
+level = 2
+is_upgrade = true
+upgrade_target_id = "lumberjack"
+metadata/_custom_type_script = "uid://pvkpd8qs0t03"

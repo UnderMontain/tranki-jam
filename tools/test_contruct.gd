@@ -2,8 +2,8 @@ extends Node2D
 
 @export var casilla_scene: PackedScene
 @export var num_casillas := 8
-@export var radius := 300.0
-@export var offset_slide = 0.10
+@export var radius := 100.0
+@export var offset_slide = 0.5
 
 func _ready():
 	create_world()
@@ -15,4 +15,4 @@ func create_world():
 		add_child(casilla)
 		var start_offset = paso / 2
 		var start = (paso * i - PI / 2) - start_offset
-		casilla.setup(radius, radius/3, start, start + paso)
+		casilla.setup(radius, 20, start, start + paso)

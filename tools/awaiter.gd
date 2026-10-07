@@ -23,7 +23,8 @@ static func wait_all(tasks: Array[Callable]) -> void:
 	var awaiter := Awaiter.new(tasks.size())
 	for task in tasks:
 		_run(task, awaiter)
-	await awaiter.done
+	if awaiter.remaining > 0:
+		await awaiter.done
 
 static func _run(task: Callable, awaiter: Awaiter) -> void:
 	await task.call()

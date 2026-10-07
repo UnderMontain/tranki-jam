@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="TerrainData" format=3 uid="uid://dx6fwtns7bhxo"]
+
+[ext_resource type="Script" uid="uid://d3ud1qewel5nq" path="res://resource/terrain_data.gd" id="1_e44ye"]
+[ext_resource type="Resource" uid="uid://bwbvpyo0al1ir" path="res://data/object/wheat.tres" id="1_gtwgh"]
+
+[resource]
+script = ExtResource("1_e44ye")
+id = "meadow"
+base_slot_object = ExtResource("1_gtwgh")
+metadata/_custom_type_script = "uid://d3ud1qewel5nq"

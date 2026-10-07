@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="SlotObjectData" format=3 uid="uid://52tt4tnnlu6w"]
+
+[ext_resource type="Script" uid="uid://pvkpd8qs0t03" path="res://resource/slot_object_data.gd" id="1_ryovd"]
+[ext_resource type="Script" uid="uid://x1gs0j82ggt8" path="res://resource/resource_count.gd" id="1_uefqp"]
+[ext_resource type="Texture2D" uid="uid://b277wmuqsol3e" path="res://asset/sprite/structure/Sprites7.png" id="3_1tun0"]
+
+[sub_resource type="Resource" id="Resource_uefqp"]
+script = ExtResource("1_uefqp")
+wood = 2
+wheat = 5
+metadata/_custom_type_script = "uid://x1gs0j82ggt8"
+
+[sub_resource type="Resource" id="Resource_mc6r6"]
+script = ExtResource("1_uefqp")
+stone = 2
+metadata/_custom_type_script = "uid://x1gs0j82ggt8"
+
+[resource]
+script = ExtResource("1_ryovd")
+id = "quarry"
+name = "Quarry"
+can_generate_resource = true
+resource_generate = SubResource("Resource_mc6r6")
+texture_view = ExtResource("3_1tun0")
+hp_max = 10
+resource_cost = SubResource("Resource_uefqp")
+metadata/_custom_type_script = "uid://pvkpd8qs0t03"
