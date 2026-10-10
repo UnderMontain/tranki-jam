@@ -189,39 +189,71 @@ func move_enemy_next_cell():
 
 	await Awaiter.wait_all(tasks)
 
+## Anima una ronda de combate en dos fases:
+##   1) FASE PARALELA  -> solo anima los ataques (Awaiter).
+##   2) FASE SECUENCIAL -> aplica las muertes RECIÉN cuando terminaron todas las animaciones
 func animated_combat(result: Array[Dictionary]):
 	if result.is_empty():
-		print("resultado de combate nulo")
-		return  
-	
-	print("Animando ataque")
+		return
+
 	var tasks: Array[Callable] = []
+	var death_cells: Array[Cell] = []
+	var death_entries: Array[Dictionary] = []
+
 	for r in result:
+		var cell := _find_cell(r.get("cell") as CellData)
+		if cell == null:
+			continue
+
 		if r.get("attacker") is EnemyData:
-			var entity_view: = data_entitys.get(r.get("attacker")) as Entity
-			var slot_data: = r.get("target") as SlotObjectData
-			for c in cells:
-				if c.cell_data == r.get("cell"):
-					tasks.append(func(): 
-						await entity_view.attack(c.get_slot_view(slot_data))
-						if r.get("alive") == false:
-							c.get_slot_view(slot_data).recive_hit()
-						)
-		
-		if r.get("attacker") is SlotObjectData:
-			var entity_view: = data_entitys.get(r.get("target")) as Entity
-			var slot_data: = r.get("attacker") as SlotObjectData
-			for c in cells:
-				if c.cell_data == r.get("cell"):
-					tasks.append(func():
-						await c.get_slot_view(slot_data).attack(entity_view)
-						if r.get("alive") == false:
-							data_entitys.erase(r.get("target"))
-							c.cell_data.erase_enemy(r.get("target"))
-							entity_view.recive_hit()
-						)
+			# ataca el enemigo -> la víctima es la estructura (target)
+			var entity_view := data_entitys.get(r.get("attacker")) as Entity
+			var slot_view := cell.get_slot_view(r.get("target") as SlotObjectData)
+			if entity_view == null or slot_view == null:
+				continue
+			tasks.append(func(): await entity_view.attack(slot_view))
+
+		elif r.get("attacker") is SlotObjectData:
+			# ataca la estructura -> la víctima es el enemigo (target)
+			var entity_view := data_entitys.get(r.get("target")) as Entity
+			var slot_view := cell.get_slot_view(r.get("attacker") as SlotObjectData)
+			if entity_view == null or slot_view == null:
+				continue
+			tasks.append(func(): await slot_view.attack(entity_view))
+
+		# la key "alive" de la entrada nos dice si alguien murió en este golpe
+		if r.get("alive") == false:
+			death_cells.append(cell)
+			death_entries.append(r)
+
 	await Awaiter.wait_all(tasks)
+
+	# --- fase 2: muertes en secuencial, sin animaciones en curso ---
+	for i in death_entries.size():
+		_apply_combat_death(death_cells[i], death_entries[i])
+
 	await get_tree().create_timer(0.5).timeout
+
+func _find_cell(cell_data: CellData) -> Cell:
+	for c in cells:
+		if c.cell_data == cell_data:
+			return c
+	return null
+
+func _apply_combat_death(cell: Cell, r: Dictionary) -> void:
+	if r.get("attacker") is EnemyData:
+		# murió la estructura: limpiarla de su slot (vista)
+		var slot_view := cell.get_slot_view(r.get("target") as SlotObjectData)
+		if slot_view:
+			slot_view.recive_hit()
+	else:
+		# murió el enemigo: sacarlo de los datos y liberar su entidad
+		var enemy_data := r.get("target") as EnemyData
+		var entity_view := data_entitys.get(enemy_data) as Entity
+		data_entitys.erase(enemy_data)
+		cell.cell_data.erase_enemy(enemy_data)
+		if entity_view:
+			entity_view.recive_hit()
 
 func animated_gather(slots_gathering: Array[Slot]) -> void:
 	if slots_gathering.is_empty():
