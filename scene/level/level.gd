@@ -156,30 +156,37 @@ func add_enemy_to_cell(target_cell: Cell, enemys_data: Array[EnemyData]):
 	await Awaiter.wait_all(tasks)
 
 func move_enemy_next_cell():
-	var rearrangement_enemys: Array[Array] = []
-	rearrangement_enemys.resize(cells.size())
-	
+	## IMPORTANTE: todos los índices deben arrancar con un array vacío.
+	var rearrangement: Array[Array] = []
+	rearrangement.resize(cells.size())
 	for i in cells.size():
-		if not cells[i].cell_data.enemys.is_empty():
-				rearrangement_enemys[(i+1) % cells.size()] = cells[i].cell_data.enemys
-	
-	if rearrangement_enemys.is_empty():
+		rearrangement[i] = []
+
+	# 1) cada celda "empuja" sus enemigos a la siguiente (sentido horario)
+	var has_enemies := false
+	for i in cells.size():
+		if cells[i].cell_data.enemys.is_empty():
+			continue
+		has_enemies = true
+		rearrangement[(i + 1) % cells.size()] = cells[i].cell_data.enemys
+
+	if not has_enemies:
 		return
-	
-	#if next_wave_enemys:
-		#rearrangement_enemys[1].append_array(next_wave_enemys)
-	
+
+	# 2) reasignar y animar el movimiento
 	var tasks: Array[Callable] = []
 	for i in cells.size():
-		if rearrangement_enemys[i].is_empty():
+		if rearrangement[i].is_empty():
 			cells[i].cell_data.enemys = []
 			continue
-		
-		cells[i].cell_data.enemys = rearrangement_enemys[i]
-		for entity_data in rearrangement_enemys[i]:
-			var enemy_view = data_entitys[entity_data] as Entity
+
+		cells[i].cell_data.enemys = rearrangement[i]
+		for entity_data in rearrangement[i]:
+			var enemy_view := data_entitys.get(entity_data) as Entity
+			if enemy_view == null:
+				continue   # la entidad ya se liberó: no intentar moverla
 			tasks.append(func(): await cells[i].add_enemy(enemy_view))
-	
+
 	await Awaiter.wait_all(tasks)
 
 func animated_combat(result: Array[Dictionary]):
