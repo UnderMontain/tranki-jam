@@ -35,6 +35,11 @@ func erase_item(item: SlotObjectData) -> SlotObjectData:
 	inventory_changed.emit()
 	return item
 
+func clear() -> void:
+	structures.clear()
+	upgrades.clear()
+	inventory_changed.emit()
+
 # útil para la UI: cuántos hay de cada id
 func get_counts() -> Dictionary:
 	var counts := {}
