@@ -37,6 +37,7 @@ const FLOATING_TEXT = preload("uid://fjdq6l6n7v5s")
 
 func _ready() -> void:
 	GameManager.level = self
+	GameManager.total_celdas = cells.size() 
 	
 	line_2d.points = path_2d.curve.tessellate(10,3)
 	
