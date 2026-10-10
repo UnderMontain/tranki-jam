@@ -67,10 +67,9 @@ func attack(entity: Entity):
 	pass
 
 func recive_hit():
-	if data.current_object.is_alive:
+	if data == null or data.current_object == null or data.current_object.is_alive:
 		return
-	else: 
-		data.setup()
+	data.setup()
 
 func _input_event(viewport: Viewport, event: InputEvent, shape_idx: int) -> void:
 	if !click_enabled: return
