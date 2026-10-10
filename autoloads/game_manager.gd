@@ -25,6 +25,9 @@ var total_celdas := 8
 var vuelta := -1
 var celda_objetivo := 1
 const MAX_ENEMIES := 20
+const START_WOOD := 10
+const START_STONE := 5
+const START_WHEAT := 5
 var is_game_over := false
 
 var combat_resolver: CombatResolver
@@ -38,9 +41,7 @@ func _ready() -> void:
 	combat_resolver = CombatResolver.new()
 	current_inventory = Inventory.new()
 	resource_player = ResourceCount.new()
-	resource_player.wood = 10
-	resource_player.stone = 5
-	resource_player.wheat = 5
+	clear() 
 
 func set_paused(value: bool):
 	if is_paused == value:
@@ -64,6 +65,10 @@ func load_level():
 	SceneManager.change_scene(LEVEL_PATH)
 
 func start_game():
+func clear() -> void:
+	resource_player.wood = START_WOOD
+	resource_player.stone = START_STONE
+	resource_player.wheat = START_WHEAT
 	current_cell = 0
 	vuelta = 0
 	is_game_over = false
