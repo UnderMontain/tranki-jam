@@ -306,27 +306,12 @@ func rotated_cell(step: int = 1) -> void:
 	for s in step:
 		var angle := TAU / cells.size()
 		var target := cells_parent.rotation - angle
-		## Golpe: punch de escala + sacudida corta
-		#var impact := func() -> void:
-			#var punch := create_tween()
-			#punch.tween_property(cells_parent, "scale", origin_scale * 1.06, 0.04)
-			#punch.tween_property(cells_parent, "scale", origin_scale, 0.25)\
-				#.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-		#
-			#var shake := create_tween()
-			#for i in 4:
-				#shake.tween_property(cells_parent, "position",
-					#origin_pos + Vector2(randf_range(-5, 5), randf_range(-5, 5)), 0.025)
-			#shake.tween_property(cells_parent, "position", origin_pos, 0.03)
 
 		var tween := create_tween()
 
 		# 1. Arrastre pesado: arranca lento, acelera y se pasa un poco del destino
 		tween.tween_property(cells_parent, "rotation", target - deg_to_rad(4), 0.75)\
 			.set_trans(Tween.TRANS_QUINT).set_ease(Tween.EASE_IN)
-
-		# 2. Golpe justo a máxima velocidad
-		#tween.tween_callback(impact)
 
 		tween.tween_property(cells_parent, "rotation", target, 0.20)\
 			.set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
