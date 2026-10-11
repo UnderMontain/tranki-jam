@@ -36,7 +36,7 @@ func _ready():
 	GameManager.shop_opened.connect(show_shop)
 	GameManager.shop_closed.connect(close_shop)
 	# en _ready: borrá la conexión a action_started y poné
-	GameManager.busy_changed.connect(func(is_busy: bool): %ActionButton.visible = !is_busy)
+	GameManager.busy_changed.connect(set_action_buttons_visible)
 	GameManager.busy_changed.connect(func(_b): gather.disabled = !GameManager.can_gather())
 	GameManager.update_count_loop.connect(update_loop)
 	GameManager.info_requested.connect(_show_info)
@@ -116,11 +116,8 @@ func show_shop():
 func close_shop():
 	shop_ui.hide()
 
-func hide_buttons_actions():
-	if %ActionButton.visible:
-		%ActionButton.hide()
-	else:
-		%ActionButton.show()
+func set_action_buttons_visible(is_busy: bool) -> void:
+	%ActionButton.visible = !is_busy
 
 func _toggle():
 	content.visible = !content.visible
