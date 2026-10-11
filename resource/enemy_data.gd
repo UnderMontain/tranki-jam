@@ -19,10 +19,10 @@ func _init() -> void:
 	hp = hp_max
 	damage = damage_base
 
-func get_damage(dmg: int):
-	hp -= dmg
-	if hp <= 0: is_alive = false
-	print("hitme")
+func get_damage(dmg: int) -> void:
+	hp = maxi(hp - dmg, 0)
+	if hp <= 0:
+		is_alive = false
 
 func get_info() -> Dictionary:
 	return {"title": "Enemigo", "hp": "%d / %d" % [hp, hp_max], "damage": damage}
