@@ -43,6 +43,7 @@ func _ready():
 	GameManager.info_cleared.connect(info_panel.hide)
 	GameManager.enemy_count_changed.connect(func(c, m): enemy_count_label.text = "Enemys: %d / %d" % [c, m])
 	GameManager.game_over.connect(_on_game_over)
+	GameManager.defeat_feedback_requested.connect(_play_defeat_feedback)
 
 	help.pressed.connect(show_tutorial)
 	info_panel.hide()
@@ -51,6 +52,7 @@ func _ready():
 	shop.pressed.connect(_on_shop_open_click)
 	gather.pressed.connect(_on_click_gather_resource)
 	next.pressed.connect(_on_click_next_cell)
+	back_main_menu.pressed.connect(GameManager.return_to_menu)
 	update_resource()
 
 func _show_info(info: Dictionary) -> void:
@@ -76,7 +78,9 @@ func _process(_delta: float) -> void:
 
 func _on_game_over() -> void:
 	game_over.show()
-	print("Perdiste")
+
+func _play_defeat_feedback() -> void:
+	GameManager.defeat_feedback_finished.emit()
 
 func _follow_mouse() -> void:
 	var vp := get_viewport_rect().size
