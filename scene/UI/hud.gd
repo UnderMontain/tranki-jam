@@ -12,8 +12,8 @@ class_name HUD
 @onready var next: Button = $ActionButton/Next
 @onready var gather: Button = $ActionButton/Gather
 @onready var shop: Button = $ActionButton/Shop
-@onready var loop: Label = $Panel/MarginContainer/VBoxContainer/Loop
 @onready var current_cell: Label = $Panel/MarginContainer/VBoxContainer/CurrentCell
+@onready var loop: Label = $Panel/MarginContainer/VBoxContainer/Loop
 
 @onready var shop_ui: Control = $ShopUI
 @onready var button_shop_min: Button = $ShopUI/PanelContainer/MarginContainer/VBoxContainer/Hader/Minimize
@@ -90,9 +90,9 @@ func update_resource():
 	stone.text = "Stone: %d" % GameManager.resource_player.stone
 	wheat.text = "Wheat: %d" % GameManager.resource_player.wheat
 
-func update_loop(_count_loop, _current_cell):
-	loop.text = "Cell: %d / 8" % _count_loop
-	current_cell.text = "Loops: %d" % _current_cell
+func update_loop(cell_index: int, vuelta: int) -> void:
+	current_cell.text = "Cell: %d / %d" % [cell_index, GameManager.total_celdas]
+	loop.text = "Loops: %d" % vuelta
 
 func _on_click_next_cell():
 	GameManager.next_cell()
