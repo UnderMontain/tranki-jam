@@ -62,6 +62,7 @@ func _set_busy(value: bool) -> void:
 	busy_changed.emit(value)
 
 func load_level():
+	clear()
 	SceneManager.change_scene(LEVEL_PATH)
 
 func start_game():
@@ -69,9 +70,16 @@ func clear() -> void:
 	resource_player.wood = START_WOOD
 	resource_player.stone = START_STONE
 	resource_player.wheat = START_WHEAT
+	current_inventory.clear()
 	current_cell = 0
 	vuelta = 0
 	is_game_over = false
+	level = null
+	update_resource.emit() 
+
+func is_level_valid() -> bool:
+	return is_instance_valid(level)
+
 	_set_busy(true)
 	await get_tree().process_frame   # deja que el HUD y las celdas terminen su _ready
 	
