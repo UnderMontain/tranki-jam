@@ -65,7 +65,6 @@ func load_level():
 	clear()
 	SceneManager.change_scene(LEVEL_PATH)
 
-func start_game():
 func clear() -> void:
 	resource_player.wood = START_WOOD
 	resource_player.stone = START_STONE
@@ -80,9 +79,14 @@ func clear() -> void:
 func is_level_valid() -> bool:
 	return is_instance_valid(level)
 
+func start_game():
+	if not is_level_valid(): return
 	_set_busy(true)
 	await get_tree().process_frame   # deja que el HUD y las celdas terminen su _ready
-	
+	if not is_level_valid():         # la escena se fue mientras esperaba
+		_set_busy(false)
+		return
+
 	_next_wave_init()        # wave inicial: 1 enemigo en el spawn, con su celda target
 	await _advance_wave()    # lo mueve a la target y genera la siguente wave
 	await level.focus_current_cell()
@@ -122,6 +126,7 @@ func resolve_combat():
 	_check_defeat()
 
 func count_enemies() -> int:
+	if not is_level_valid(): return 0
 	var total := 0
 	for c in level.cells:
 		for e in c.cell_data.enemys:
@@ -169,7 +174,7 @@ func _spawn_enemys(n_vuelta: int) -> Array[EnemyData]:
 	return lista
 
 func can_gather() -> bool:
-	return level != null and !level.current_cell.cell_data.gathered
+	return is_level_valid() and !level.current_cell.cell_data.gathered
 
 func gather_resource():
 	if busy or !can_gather(): return
@@ -210,10 +215,11 @@ func exit_to_shop():
 	shop_closed.emit()
 
 func select_cell(_cell: Cell):
+	if not is_level_valid(): return
 	level.move_camera_to(_cell)
 
 func _input(event: InputEvent) -> void:
-	if level == null: return
+	if not is_level_valid(): return
 	if event is InputEventKey and event.keycode == KEY_Q and !event.echo:
 		get_viewport().set_input_as_handled()   # evita que TAB cambie el foco de los botones
 		if event.pressed:
