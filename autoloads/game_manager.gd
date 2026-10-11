@@ -14,6 +14,9 @@ signal info_cleared()
 
 signal game_over()
 
+signal defeat_feedback_requested   # GameManager → HUD: "reproducí animación de derrota"
+signal defeat_feedback_finished    # HUD → GameManager: "terminé, mostrá panel"
+
 var is_paused: bool = false
 
 const LEVEL_PATH = "res://scene/level/level.tscn"
@@ -41,11 +44,13 @@ func _ready() -> void:
 	combat_resolver = CombatResolver.new()
 	current_inventory = Inventory.new()
 	resource_player = ResourceCount.new()
+	defeat_feedback_finished.connect(on_defeat_feedback_finished)
 	clear() 
 
 func set_paused(value: bool):
 	if is_paused == value:
 		return
+	is_paused = value
 	get_tree().paused = value
 	paused_changed.emit(value)
 
@@ -96,28 +101,37 @@ func start_game():
 	update_count_loop.emit(current_cell+1,vuelta)
 	print("Inicar")
 
-func finish_game():
-	await get_tree().create_timer(1).timeout
+func on_defeat_feedback_finished() -> void:
+	game_over.emit()
+
+func return_to_menu() -> void:
 	SceneManager.change_scene(MAIN_MENU)
+	level = null       # (T03) limpio la referencia: la escena se está liberando
+	_set_busy(false)   # (T07) estado limpio: los inputs quedan libres recién al salir
 
 func next_cell():
-	if busy: return
+	if busy or not is_level_valid(): return
 	_set_busy(true)
 	level.show_whole_map() 
 	await level.rotated_cell()
-	update_count_loop.emit(current_cell+1,vuelta)
 	await resolve_combat()
-	if is_game_over: return
+	if is_game_over:
+		return
 	
 	current_cell = (current_cell + 1) % level.cells.size()
 	level.setup_current_cell(level.cells[current_cell])
 	if current_cell == 0:
-		await next_loop()
+		await next_loop()   # incrementa vuelta, NO emita acá
+	
+	# una sola emisión al final, con valores ya actualizados
+	update_count_loop.emit(current_cell + 1, vuelta)
+	_emit_enemy_count()   # refresca el contador: bajas + refuerzos, antes del await
 	await level.focus_current_cell()
 	_set_busy(false)
 
 
 func resolve_combat():
+	if not is_level_valid(): return
 	var tasks: Array[Callable] = []
 	for c in level.cells:
 		var result: Array[Dictionary] = combat_resolver.resolution(c.cell_data)
@@ -140,10 +154,9 @@ func _emit_enemy_count() -> int:
 	return count
 
 func _check_defeat() -> void:
-	if _emit_enemy_count() >= MAX_ENEMIES:
+	if count_enemies() >= MAX_ENEMIES:
 		is_game_over = true
-		game_over.emit()
-		finish_game()
+		defeat_feedback_requested.emit()
 
 func next_loop():
 	vuelta += 1
