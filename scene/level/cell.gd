@@ -43,7 +43,6 @@ func update_terrain():
 		polygon_2d.color = Color(0.69, 0.922, 0.576, 1.0)
 	elif cell_data.terrain.id == "meadow":
 		polygon_2d.color = Color(0.69, 0.922, 0.576, 1.0)
-	pass
 
 func add_enemy(enemy_view:Entity):
 	enemy_view.reparent(enemy_container,true)

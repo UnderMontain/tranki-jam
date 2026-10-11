@@ -293,10 +293,6 @@ func _float_text(slot: Slot) -> void:
 func move_camera_to(cell_to_move: Cell) -> void:
 	_tween_camera(cell_to_move.center_cell.global_position, ZOOM_CELL)
 
-func reset_camera():
-	camera.global_position = Vector2(0,0)
-	camera.zoom = Vector2(1.1,1.1)
-
 func rotated_cell(step: int = 1) -> void:
 	var origin_pos := cells_parent.position
 	var origin_scale := cells_parent.scale

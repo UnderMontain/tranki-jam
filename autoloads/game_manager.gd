@@ -37,7 +37,7 @@ var combat_resolver: CombatResolver
 var current_inventory: Inventory
 var resource_player: ResourceCount
 var busy: bool = false
-const  TOWER = preload("uid://ckiglnogit70m")
+
 const DEVIL = preload("uid://c4iewjc1pp66d")
 
 func _ready() -> void:

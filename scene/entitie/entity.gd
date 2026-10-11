@@ -19,11 +19,6 @@ func _ready() -> void:
 	idle_state()
 	hops()
 
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
-
 func _on_hover_enter() -> void:
 	GameManager.show_info(data.get_info())
 

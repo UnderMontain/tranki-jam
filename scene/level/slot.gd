@@ -63,8 +63,7 @@ func attack(entity: Entity):
 	await tween.finished
 	#entity.recive_hit()
 	proyectil.queue_free()
-	
-	pass
+
 
 func recive_hit():
 	if data == null or data.current_object == null or data.current_object.is_alive:
