@@ -256,14 +256,14 @@ label_settings = SubResource("LabelSettings_18hx0")
 [node name="HSeparator" type="HSeparator" parent="Panel/MarginContainer/VBoxContainer" unique_id=1199331508]
 layout_mode = 2
 
-[node name="Loop" type="Label" parent="Panel/MarginContainer/VBoxContainer" unique_id=1918474780]
-layout_mode = 2
-text = "cell"
-label_settings = SubResource("LabelSettings_18hx0")
-
 [node name="CurrentCell" type="Label" parent="Panel/MarginContainer/VBoxContainer" unique_id=1490135551]
 layout_mode = 2
-text = "loop"
+text = "Cell"
+label_settings = SubResource("LabelSettings_18hx0")
+
+[node name="Loop" type="Label" parent="Panel/MarginContainer/VBoxContainer" unique_id=1918474780]
+layout_mode = 2
+text = "Loop"
 label_settings = SubResource("LabelSettings_18hx0")
 
 [node name="EnemyCount" type="Label" parent="Panel/MarginContainer/VBoxContainer" unique_id=690760638]
@@ -361,12 +361,20 @@ theme_override_constants/margin_top = 2
 theme_override_constants/margin_right = 5
 theme_override_constants/margin_bottom = 2
 
-[node name="Label" type="Label" parent="GameOver/MarginContainer" unique_id=402480710]
+[node name="VBoxContainer" type="VBoxContainer" parent="GameOver/MarginContainer" unique_id=730842916]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="GameOver/MarginContainer/VBoxContainer" unique_id=402480710]
 layout_mode = 2
 text = "GAME OVER"
 label_settings = SubResource("LabelSettings_ubrl2")
 
+[node name="BackMainMenu" type="Button" parent="GameOver/MarginContainer/VBoxContainer" unique_id=781939166]
+layout_mode = 2
+text = "Back Menu"
+
 [node name="PanelContainer" type="PanelContainer" parent="." unique_id=172785530]
+visible = false
 custom_maximum_size = Vector2(300, 190)
 layout_mode = 1
 anchors_preset = 8

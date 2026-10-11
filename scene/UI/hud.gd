@@ -26,6 +26,8 @@ class_name HUD
 @onready var help: Button = $Help
 @onready var game_over: PanelContainer = $GameOver
 
+@onready var back_main_menu: Button = $GameOver/MarginContainer/VBoxContainer/BackMainMenu
+
 
 func _ready():
 	#get_window().size_changed.connect(_update_hud)
