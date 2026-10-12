@@ -72,10 +72,7 @@ func show_options(options: Array[OptionBubble]):
 		bubble.position = Vector2(cos(angle),sin(angle)) * radius
 		bubble.setup(options[i])
 
-func close_options():
-	if active_bubbles.is_empty():
-		return
-	
-	for i in active_bubbles.size():
-		var bubbe = active_bubbles.pop_front()
-		bubbe.queue_free()
+func close_options() -> void:
+	for bubble in active_bubbles:
+		bubble.queue_free()
+	active_bubbles.clear()

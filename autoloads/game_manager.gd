@@ -25,7 +25,7 @@ const MAIN_MENU = "res://ui/main_menu/main_menu.tscn"
 var level: Level = null
 var current_cell = 0
 var total_cells := 8
-var vuelta := -1
+var loop_count := -1
 var celda_objetivo := 1
 const MAX_ENEMIES := 20
 const START_WOOD := 10
@@ -76,7 +76,7 @@ func clear() -> void:
 	resource_player.wheat = START_WHEAT
 	current_inventory.clear()
 	current_cell = 0
-	vuelta = 0
+	loop_count = 0
 	is_game_over = false
 	level = null
 	update_resource.emit() 
@@ -122,7 +122,7 @@ func next_cell():
 	if current_cell == 0:
 		await next_loop() 
 	
-	update_count_loop.emit(current_cell + 1, vuelta)
+	update_count_loop.emit(current_cell + 1, loop_count)
 	_emit_enemy_count()   
 	await level.focus_current_cell()
 	_set_busy(false)
@@ -157,7 +157,7 @@ func _check_defeat() -> void:
 		defeat_feedback_requested.emit()
 
 func next_loop():
-	vuelta += 1
+	loop_count += 1
 	await _advance_wave()
 
 func _advance_wave() -> void:
@@ -166,7 +166,7 @@ func _advance_wave() -> void:
 
 
 func _next_wave_init() -> void:
-	var enemies := _spawn_enemies(vuelta)
+	var enemies := _spawn_enemies(loop_count)
 	var indices: Array = range(level.cells.size())
 	indices.shuffle()
 
@@ -234,10 +234,11 @@ func _input(event: InputEvent) -> void:
 	if event is InputEventKey and event.keycode == KEY_Q and !event.echo:
 		get_viewport().set_input_as_handled()   # evita que TAB cambie el foco de los botones
 		if event.pressed:
-			if !busy:
+			if !busy and is_level_valid():
 				level.show_whole_map()
 		else:
-			level.focus_current_cell()
+			if !busy and is_level_valid():
+				level.focus_current_cell()
 
 func try_buy(object: SlotObjectData):
 	if object.resource_cost.stone <= resource_player.stone and object.resource_cost.wood <= resource_player.wood and object.resource_cost.wheat <= resource_player.wheat:
