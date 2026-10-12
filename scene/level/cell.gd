@@ -50,7 +50,8 @@ func add_enemy(enemy_view:Entity):
 	await enemy_view.move_to_next_cell(self)
 
 func _notification(what: int) -> void:
-	synchronize_slot_positions()
+	if what == NOTIFICATION_TRANSFORM_CHANGED:
+		synchronize_slot_positions()
 
 func synchronize_slot_positions(): ##TODO Corregir demasiadas llamadas sin sentido para rotar un objeto
 	for slot in slots:
