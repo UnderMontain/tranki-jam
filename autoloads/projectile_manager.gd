@@ -12,9 +12,9 @@ func shoot(from: Node2D, to: Node2D, arc_height := 15.0, duration := 0.4) -> voi
 		push_error("ProjectileManager: parent no seteado (llamar set_parent desde Level._ready)")
 		return
 
-	var proyectil: Node2D = ARROW.instantiate()
-	parent.add_child(proyectil)
-	proyectil.global_position = from.global_position
+	var projectile: Node2D = ARROW.instantiate()
+	parent.add_child(projectile)
+	projectile.global_position = from.global_position
 
 	var control := (from.global_position + to.global_position) / 2.0 + Vector2(0, -arc_height)
 
@@ -24,13 +24,13 @@ func shoot(from: Node2D, to: Node2D, arc_height := 15.0, duration := 0.4) -> voi
 			if not is_instance_valid(to):
 				tween.kill()
 				return
-			var pos_anterior := proyectil.global_position
+			var pos_anterior := projectile.global_position
 			var pos := from.global_position.lerp(control, t).lerp(control.lerp(to.global_position, t), t)
-			proyectil.global_position = pos
+			projectile.global_position = pos
 			if pos != pos_anterior:
-				proyectil.rotation = (pos - pos_anterior).angle(),
+				projectile.rotation = (pos - pos_anterior).angle(),
 		0.0, 1.0, duration
 	)
 	await tween.finished
-	if is_instance_valid(proyectil):
-		proyectil.queue_free()
+	if is_instance_valid(projectile):
+		projectile.queue_free()

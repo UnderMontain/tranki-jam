@@ -6,7 +6,7 @@ signal update_terrain()
 var terrain: TerrainData
 var gathered := false
 var slots_data: Array[SlotData]
-var enemys: Array[EnemyData]
+var enemies: Array[EnemyData]
 
 func _init() -> void:
 	for i in range(6):
@@ -19,7 +19,7 @@ func change_terrain(new_terrain: TerrainData):
 	update_terrain.emit()
 
 func add_enemy(enemy:EnemyData):
-	enemys.append(enemy)
+	enemies.append(enemy)
 
 func erase_enemy(enemy:EnemyData):
-	enemys.erase(enemy)
+	enemies.erase(enemy)

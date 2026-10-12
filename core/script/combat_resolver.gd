@@ -4,10 +4,10 @@ class_name CombatResolver
 func resolution(cell_data: CellData) -> Array[Dictionary] :
 	#EnemyAttack
 	var result:Array[Dictionary] = []
-	if cell_data.enemys.is_empty():
+	if cell_data.enemies.is_empty():
 		return result
 	
-	for enemy in cell_data.enemys:
+	for enemy in cell_data.enemies:
 			var target_struct = _find_struct_alive(cell_data)
 			if not target_struct: continue
 			
@@ -52,7 +52,7 @@ func _find_struct_alive(cell: CellData) -> SlotObjectData:
 	return fallback
 
 func _find_enemy_alive(cell: CellData)-> EnemyData:
-	for enemy in cell.enemys:
+	for enemy in cell.enemies:
 		if enemy.is_alive:
 			return enemy
 	return null

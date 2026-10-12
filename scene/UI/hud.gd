@@ -41,7 +41,7 @@ func _ready():
 	GameManager.update_count_loop.connect(update_loop)
 	GameManager.info_requested.connect(_show_info)
 	GameManager.info_cleared.connect(info_panel.hide)
-	GameManager.enemy_count_changed.connect(func(c, m): enemy_count_label.text = "Enemys: %d / %d" % [c, m])
+	GameManager.enemy_count_changed.connect(func(c, m): enemy_count_label.text = "enemies: %d / %d" % [c, m])
 	GameManager.game_over.connect(_on_game_over)
 	GameManager.defeat_feedback_requested.connect(_play_defeat_feedback)
 
@@ -94,9 +94,9 @@ func update_resource():
 	stone.text = "Stone: %d" % GameManager.resource_player.stone
 	wheat.text = "Wheat: %d" % GameManager.resource_player.wheat
 
-func update_loop(cell_index: int, vuelta: int) -> void:
-	current_cell.text = "Cell: %d / %d" % [cell_index, GameManager.total_celdas]
-	loop.text = "Loops: %d" % vuelta
+func update_loop(cell_index: int, loop_count: int) -> void:
+	current_cell.text = "Cell: %d / %d" % [cell_index, GameManager.total_cells]
+	loop.text = "Loops: %d" % loop_count
 
 func _on_click_next_cell():
 	GameManager.next_cell()

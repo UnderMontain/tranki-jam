@@ -20,7 +20,7 @@ var camera_tween: Tween
 
 @onready var next_wave_circle: Circle = $NextWave
 
-var next_wave_enemys: Array[EnemyData]
+var next_wave_enemies: Array[EnemyData]
 var next_wave_targets: Dictionary[EnemyData, int]
 var data_entitys: Dictionary[EnemyData,Entity]
 
@@ -38,7 +38,7 @@ const FLOATING_TEXT = preload("uid://fjdq6l6n7v5s")
 
 func _ready() -> void:
 	GameManager.level = self
-	GameManager.total_celdas = cells.size() 
+	GameManager.total_cells = cells.size() 
 	ProjectileManager.set_parent(projectile_layer)
 	
 	line_2d.points = path_2d.curve.tessellate(10,3)
@@ -99,7 +99,7 @@ func clicked_slot(slot: Slot):
 					continue
 				
 				options.append(OptionBubble.new(func():
-					print("contruyendo algo")
+					print("construyendo algo")
 					current_cell.close_slot_options()
 					var item: SlotObjectData = inv.erase_item(s)
 					slot.data.setup(item.duplicate(true))
@@ -122,37 +122,37 @@ func clicked_slot(slot: Slot):
 func add_new_enemy_to_spawner(enemy_data:EnemyData,index:int):
 	var enemy: Entity = ENTITY.instantiate()
 	enemy.data = enemy_data
-	next_wave_enemys.append(enemy_data)
+	next_wave_enemies.append(enemy_data)
 	next_wave_targets[enemy_data] = index 
 	data_entitys[enemy_data] = enemy
 	data_entitys[enemy_data].area_movement = next_wave_circle
 	next_wave_circle.add_child(data_entitys[enemy_data])
 	cells[index].set_target_next_wave(true)
 
-func move_spawners_enemys_to_cell():
+func move_spawners_enemies_to_cell():
 	for c in cells:
 		c.set_target_next_wave(false)
 	
-	var moving: Array[EnemyData] = next_wave_enemys.duplicate()
+	var moving: Array[EnemyData] = next_wave_enemies.duplicate()
 	var targets := next_wave_targets.duplicate()
-	next_wave_enemys.clear()
+	next_wave_enemies.clear()
 	next_wave_targets.clear()
 
 	
 	var tasks: Array[Callable] = []
 	for enemy_data in moving:
 		var cell: Cell = cells[targets[enemy_data]]
-		cell.cell_data.enemys.append(enemy_data)
+		cell.cell_data.enemies.append(enemy_data)
 		var enemy_view := data_entitys[enemy_data] as Entity
 		tasks.append(func(): await cell.add_enemy(enemy_view))
 
 	await Awaiter.wait_all(tasks)
 
-func add_enemy_to_cell(target_cell: Cell, enemys_data: Array[EnemyData]):
+func add_enemy_to_cell(target_cell: Cell, enemies_data: Array[EnemyData]):
 	var tasks: Array[Callable] = []
 	
-	for enemy_data in enemys_data:
-		target_cell.cell_data.enemys.append(enemy_data)
+	for enemy_data in enemies_data:
+		target_cell.cell_data.enemies.append(enemy_data)
 		var enemy_view = data_entitys[enemy_data] as Entity
 		tasks.append(func(): await target_cell.add_enemy(enemy_view))
 		
@@ -168,10 +168,10 @@ func move_enemy_next_cell():
 	# 1) cada celda "empuja" sus enemigos a la siguiente (sentido horario)
 	var has_enemies := false
 	for i in cells.size():
-		if cells[i].cell_data.enemys.is_empty():
+		if cells[i].cell_data.enemies.is_empty():
 			continue
 		has_enemies = true
-		rearrangement[(i + 1) % cells.size()] = cells[i].cell_data.enemys
+		rearrangement[(i + 1) % cells.size()] = cells[i].cell_data.enemies
 
 	if not has_enemies:
 		return
@@ -180,10 +180,10 @@ func move_enemy_next_cell():
 	var tasks: Array[Callable] = []
 	for i in cells.size():
 		if rearrangement[i].is_empty():
-			cells[i].cell_data.enemys = []
+			cells[i].cell_data.enemies = []
 			continue
 
-		cells[i].cell_data.enemys = rearrangement[i]
+		cells[i].cell_data.enemies = rearrangement[i]
 		for entity_data in rearrangement[i]:
 			var enemy_view := data_entitys.get(entity_data) as Entity
 			if enemy_view == null:
@@ -248,7 +248,7 @@ func _apply_combat_death(cell: Cell, r: Dictionary) -> void:
 		# murió la estructura: limpiarla de su slot (vista)
 		var slot_view := cell.get_slot_view(r.get("target") as SlotObjectData)
 		if slot_view:
-			slot_view.recive_hit()
+			slot_view.receive_hit()
 	else:
 		# murió el enemigo: sacarlo de los datos y liberar su entidad
 		var enemy_data := r.get("target") as EnemyData
@@ -256,7 +256,7 @@ func _apply_combat_death(cell: Cell, r: Dictionary) -> void:
 		data_entitys.erase(enemy_data)
 		cell.cell_data.erase_enemy(enemy_data)
 		if entity_view:
-			entity_view.recive_hit()
+			entity_view.receive_hit()
 
 func animated_gather(slots_gathering: Array[Slot]) -> void:
 	if slots_gathering.is_empty():

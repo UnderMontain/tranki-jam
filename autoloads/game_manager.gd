@@ -24,7 +24,7 @@ const MAIN_MENU = "res://ui/main_menu/main_menu.tscn"
 
 var level: Level = null
 var current_cell = 0
-var total_celdas := 8
+var total_cells := 8
 var vuelta := -1
 var celda_objetivo := 1
 const MAX_ENEMIES := 20
@@ -87,13 +87,13 @@ func is_level_valid() -> bool:
 func start_game():
 	if not is_level_valid(): return
 	_set_busy(true)
-	await get_tree().process_frame   # deja que el HUD y las celdas terminen su _ready
-	if not is_level_valid():         # la escena se fue mientras esperaba
+	await get_tree().process_frame
+	if not is_level_valid():
 		_set_busy(false)
 		return
 
-	_next_wave_init()        # wave inicial: 1 enemigo en el spawn, con su celda target
-	await _advance_wave()    # lo mueve a la target y genera la siguente wave
+	_next_wave_init()        
+	await _advance_wave()
 	await level.focus_current_cell()
 	
 	_emit_enemy_count()
@@ -106,8 +106,8 @@ func on_defeat_feedback_finished() -> void:
 
 func return_to_menu() -> void:
 	SceneManager.change_scene(MAIN_MENU)
-	level = null       # (T03) limpio la referencia: la escena se está liberando
-	_set_busy(false)   # (T07) estado limpio: los inputs quedan libres recién al salir
+	level = null       
+	_set_busy(false)   
 
 func next_cell():
 	if busy or not is_level_valid(): return
@@ -121,11 +121,10 @@ func next_cell():
 	current_cell = (current_cell + 1) % level.cells.size()
 	level.setup_current_cell(level.cells[current_cell])
 	if current_cell == 0:
-		await next_loop()   # incrementa vuelta, NO emita acá
+		await next_loop() 
 	
-	# una sola emisión al final, con valores ya actualizados
 	update_count_loop.emit(current_cell + 1, vuelta)
-	_emit_enemy_count()   # refresca el contador: bajas + refuerzos, antes del await
+	_emit_enemy_count()   
 	await level.focus_current_cell()
 	_set_busy(false)
 
@@ -143,7 +142,7 @@ func count_enemies() -> int:
 	if not is_level_valid(): return 0
 	var total := 0
 	for c in level.cells:
-		for e in c.cell_data.enemys:
+		for e in c.cell_data.enemies:
 			if e.is_alive:
 				total += 1
 	return total
@@ -163,12 +162,12 @@ func next_loop():
 	await _advance_wave()
 
 func _advance_wave() -> void:
-	await level.move_spawners_enemys_to_cell()
+	await level.move_spawners_enemies_to_cell()
 	_next_wave_init()
 
 
 func _next_wave_init() -> void:
-	var enemies := _spawn_enemys(vuelta)
+	var enemies := _spawn_enemies(vuelta)
 	var indices: Array = range(level.cells.size())
 	indices.shuffle()
 
@@ -179,7 +178,7 @@ func _next_wave_init() -> void:
 		level.add_new_enemy_to_spawner(enemies[i], indices[i % indices.size()])
 
 
-func _spawn_enemys(n_vuelta: int) -> Array[EnemyData]:
+func _spawn_enemies(n_vuelta: int) -> Array[EnemyData]:
 	var lista: Array[EnemyData] = []
 	var cantidad := (n_vuelta % 8) + 1  # escala como quieras
 	for i in cantidad:

@@ -41,7 +41,7 @@ func attack(entity: Entity) -> void:
 	await ProjectileManager.shoot(self, entity)
 
 
-func recive_hit():
+func receive_hit():
 	if data == null or data.current_object == null or data.current_object.is_alive:
 		return
 	data.setup()

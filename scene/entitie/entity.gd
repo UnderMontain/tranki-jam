@@ -68,7 +68,7 @@ func move_to_next_cell(cell: Cell):
 	await get_tree().create_timer(1.3).timeout
 	idle_state()
 
-func recive_hit():
+func receive_hit():
 	if !data.is_alive:
 		queue_free() 
 
