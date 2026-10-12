@@ -66,14 +66,14 @@ func _tween_camera(pos: Vector2, zoom: Vector2, duration := 0.4) -> void:
 	camera_tween.tween_property(camera, "zoom", zoom, duration)
 	await camera_tween.finished
 
-func init_slots(celldata: CellData):
-	var rand = 1
-	var slots: Array = celldata.slots_data.duplicate()
-	slots = slots.slice(0,3)
-	slots.shuffle()
-	for count in rand:
-		var object = celldata.terrain.base_slot_object.duplicate(true)
-		slots.pop_front().setup(object)
+func init_slots(cell_data: CellData) -> void:
+	var candidates: Array[SlotData] = cell_data.slots_data.slice(0, 3)
+	candidates.shuffle()
+	if candidates.is_empty() or not cell_data.terrain:
+		return
+	var object: SlotObjectData = cell_data.terrain.base_slot_object.duplicate(true)
+	if object:
+		candidates[0].setup(object)
 
 func setup_current_cell(cell: Cell):
 	if current_cell:
