@@ -25,6 +25,7 @@ GameManager="*uid://frkgygpd1oin"
 SceneManager="*uid://cmsxi32fhk0j0"
 AudioManager="*uid://b0mn4k5xhb5ik"
 InputManager="*uid://dprbfy8yy1xj0"
+ProjectileManager="*uid://dt13jenrbk7uf"
 
 [display]
 
