@@ -71,7 +71,6 @@ func show_options(options: Array[OptionBubble]):
 		add_child(bubble)
 		bubble.position = Vector2(cos(angle),sin(angle)) * radius
 		bubble.setup(options[i])
-	print("mostrar opciones")
 
 func close_options():
 	if active_bubbles.is_empty():
@@ -80,4 +79,3 @@ func close_options():
 	for i in active_bubbles.size():
 		var bubbe = active_bubbles.pop_front()
 		bubbe.queue_free()
-	print("cerrar opciones")

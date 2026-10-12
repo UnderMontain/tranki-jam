@@ -99,7 +99,6 @@ func clicked_slot(slot: Slot):
 					continue
 				
 				options.append(OptionBubble.new(func():
-					print("construyendo algo")
 					current_cell.close_slot_options()
 					var item: SlotObjectData = inv.erase_item(s)
 					slot.data.setup(item.duplicate(true))

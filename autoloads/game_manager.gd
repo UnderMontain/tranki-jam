@@ -98,8 +98,7 @@ func start_game():
 	
 	_emit_enemy_count()
 	_set_busy(false)
-	update_count_loop.emit(current_cell+1,vuelta)
-	print("Inicar")
+	update_count_loop.emit(current_cell+1,loop_count)
 
 func on_defeat_feedback_finished() -> void:
 	game_over.emit()

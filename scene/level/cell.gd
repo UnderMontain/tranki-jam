@@ -60,7 +60,6 @@ func synchronize_slot_positions(): ##TODO Corregir demasiadas llamadas sin senti
 func _on_click_cell(viewport, event: InputEvent,shape_ind:int): ## TODO Esto no deberia estar mas, deberia controlar el move de la camara level con un tab u otro boton
 	if event is InputEventMouseButton and event.is_pressed():
 		GameManager.select_cell(self)
-		#print("Click on cell")
 
 func set_click_detection_slots(value: bool) -> void:
 	for s in slots:
