@@ -73,4 +73,4 @@ func recive_hit():
 		queue_free() 
 
 func attack(struct: Slot) -> void:
-	ProjectileManager.shoot(self, struct)
+	await ProjectileManager.shoot(self, struct)

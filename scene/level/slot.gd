@@ -38,7 +38,7 @@ func update():
 	sprite_2d.texture = data.texture_empty
 
 func attack(entity: Entity) -> void:
-	ProjectileManager.shoot(self, entity)
+	await ProjectileManager.shoot(self, entity)
 
 
 func recive_hit():
