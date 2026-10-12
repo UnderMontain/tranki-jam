@@ -1,7 +1,6 @@
 extends Node2D
 class_name Entity
 
-const ARROW = preload("uid://pncwcfb4cuje")
 const SPAWN_VFX = preload("uid://dgxs380lidou2")
 
 @onready var sprite_2d: Sprite2D = $Sprite2D
@@ -73,30 +72,5 @@ func recive_hit():
 	if !data.is_alive:
 		queue_free() 
 
-func attack(struct: Slot):
-	var proyectil: Node2D = ARROW.instantiate()
-	var altura_arco := 15.0
-	var duracion := .4
-	
-	get_tree().current_scene.add_child(proyectil)
-	proyectil.global_position = global_position
-
-	# Punto de control: a mitad de camino y más arriba
-	var control := (global_position + struct.global_position) / 2.0 + Vector2(0, -altura_arco)
-
-	var tween := create_tween()
-	tween.tween_method(
-		func(t: float) -> void:
-			var pos_anterior := proyectil.global_position
-			var pos := global_position.lerp(control, t).lerp(control.lerp(struct.global_position, t), t)
-			proyectil.global_position = pos
-			# Rotar la flecha hacia donde se mueve
-			if pos != pos_anterior:
-				proyectil.rotation = (pos - pos_anterior).angle(),
-				0.0, 1.0, duracion
-	)
-	await tween.finished
-	#struct.recive_hit()
-	proyectil.queue_free()
-	
-	pass
+func attack(struct: Slot) -> void:
+	ProjectileManager.shoot(self, struct)

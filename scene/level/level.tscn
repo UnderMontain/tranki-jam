@@ -105,6 +105,8 @@ script = ExtResource("5_dcgxc")
 radius = 10
 metadata/_custom_type_script = "uid://bts1ec0cn0ryr"
 
+[node name="ProjectileLayer" type="Node2D" parent="." unique_id=420484053]
+
 [node name="Paths" type="Node2D" parent="." unique_id=45097349]
 visible = false
 

@@ -26,6 +26,7 @@ var data_entitys: Dictionary[EnemyData,Entity]
 
 @onready var path_2d: Path2D = $Cells/Path2D
 @onready var line_2d: Line2D = $Cells/Path2D/Line2D
+@onready var projectile_layer: Node2D = $ProjectileLayer
 
 
 const ENTITY = preload("res://scene/entitie/entity.tscn")
@@ -38,6 +39,7 @@ const FLOATING_TEXT = preload("uid://fjdq6l6n7v5s")
 func _ready() -> void:
 	GameManager.level = self
 	GameManager.total_celdas = cells.size() 
+	ProjectileManager.set_parent(projectile_layer)
 	
 	line_2d.points = path_2d.curve.tessellate(10,3)
 	
