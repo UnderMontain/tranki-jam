@@ -6,13 +6,13 @@
 
 [sub_resource type="Resource" id="Resource_3pl8a"]
 script = ExtResource("1_3pl8a")
-wood = 2
 stone = 2
+wheat = 2
 metadata/_custom_type_script = "uid://x1gs0j82ggt8"
 
 [sub_resource type="Resource" id="Resource_30phk"]
 script = ExtResource("1_3pl8a")
-wood = 1
+wood = 2
 metadata/_custom_type_script = "uid://x1gs0j82ggt8"
 
 [resource]

@@ -7,7 +7,7 @@
 [sub_resource type="Resource" id="Resource_uefqp"]
 script = ExtResource("1_uefqp")
 wood = 2
-wheat = 5
+wheat = 3
 metadata/_custom_type_script = "uid://x1gs0j82ggt8"
 
 [sub_resource type="Resource" id="Resource_mc6r6"]
