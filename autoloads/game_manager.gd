@@ -91,7 +91,9 @@ func start_game():
 	if not is_level_valid():
 		_set_busy(false)
 		return
-
+	
+	await level.play_intro()
+	
 	_next_wave_init()        
 	await _advance_wave()
 	await level.focus_current_cell()

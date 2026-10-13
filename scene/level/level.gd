@@ -10,6 +10,7 @@ const RESOURCE_COLORS := {
 @export var terrains: Array[TerrainData]
 
 @onready var cells_parent: Node2D = $Cells
+@onready var internal_path: Path2D = $Cells/Path2D
 @export var cells: Array[Cell]
 var current_cell: Cell
 const ZOOM_CELL := Vector2(2.5, 2.5)
@@ -50,7 +51,41 @@ func _ready() -> void:
 	
 	setup_current_cell(cells[0])
 	
+
+	for cell in cells:
+		var angle := cell.rotation - PI/2
+		cell.position = Vector2(cos(angle), sin(angle)) * 300.0
+	
 	GameManager.start_game()
+
+func play_intro() -> void:
+	await _cells_radial_enter()
+	await rotated_cell(8)
+	await get_tree().create_timer(.3).timeout
+	internal_path.visible = true
+	await _camera_punch()
+
+func _cells_radial_enter() -> void:
+	var tweens: Array[Tween] = []
+	for i in cells.size():
+		var cell := cells[i]
+		
+		var tween := create_tween()
+		tween.tween_interval(i * 0.15)
+		tween.tween_property(cell, "position", Vector2.ZERO, 0.8) \
+			.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT_IN)
+		tweens.append(tween)
+	
+	for t in tweens:
+		await t.finished
+
+func _camera_punch() -> void:
+	var punch := create_tween()
+	punch.tween_property(camera, "zoom", Vector2(1.15, 1.15), 0.15) \
+		.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	punch.tween_property(camera, "zoom", Vector2(1.0, 1.0), 0.2) \
+		.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	await punch.finished
 
 func focus_current_cell() -> void:
 	await _tween_camera(current_cell.center_cell.global_position, ZOOM_CELL)
@@ -295,25 +330,23 @@ func move_camera_to(cell_to_move: Cell) -> void:
 	_tween_camera(cell_to_move.center_cell.global_position, ZOOM_CELL)
 
 func rotated_cell(step: int = 1) -> void:
-	var origin_pos := cells_parent.position
-	var origin_scale := cells_parent.scale
 	current_cell.close_slot_options()
 	for enemy in data_entitys.values():
 		enemy.stop_idle_state()
-		
-	for s in step:
-		var angle := TAU / cells.size()
-		var target := cells_parent.rotation - angle
 
-		var tween := create_tween()
+	var total_angle := (TAU / cells.size()) * step
+	var target := cells_parent.rotation - total_angle
+	var overshoot := deg_to_rad(4.0 * step)
 
-		# 1. Arrastre pesado: arranca lento, acelera y se pasa un poco del destino
-		tween.tween_property(cells_parent, "rotation", target - deg_to_rad(4), 0.75)\
-			.set_trans(Tween.TRANS_QUINT).set_ease(Tween.EASE_IN)
+	var tween := create_tween()
 
-		tween.tween_property(cells_parent, "rotation", target, 0.20)\
-			.set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
-		
-		await tween.finished
+	# Arrastre pesado hacia target - overshoot, luego rebote elástico
+	tween.tween_property(cells_parent, "rotation", target - overshoot, 0.75)\
+		.set_trans(Tween.TRANS_QUINT).set_ease(Tween.EASE_IN)
+
+	tween.tween_property(cells_parent, "rotation", target, 0.15)\
+		.set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
+
+	await tween.finished
 	for enemy in data_entitys.values():
 		enemy.idle_state()
