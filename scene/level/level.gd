@@ -19,6 +19,10 @@ var camera_tween: Tween
 
 @export var camera: Camera2D
 
+@export var icon_destroy: Texture2D
+@export var icon_upgrade: Texture2D
+@export var icon_repair: Texture2D
+
 @onready var next_wave_circle: Circle = $NextWave
 
 var next_wave_enemies: Array[EnemyData]
@@ -141,21 +145,21 @@ func clicked_slot(slot: Slot):
 	else:
 		options.append(OptionBubble.new(func():
 			_destroy_structure(slot)
-			, null, icon_destroy, {"title": "Destruir", "desc": "Elimina la estructura permanentemente"}))
+			, null, icon_destroy, {"title": "Destroy", "desc": "Remove the structure permanently"}))
 
 		var upgrades := inv.get_upgrades_for(obj)
 		if upgrades:
 			options.append(OptionBubble.new(func():
 				current_cell.close_slot_options()
 				_show_upgrade_options(slot)
-				, null, icon_upgrade, {"title": "Mejorar", "desc": "Ver mejoras disponibles"}))
+				, null, icon_upgrade, {"title": "Upgrade", "desc": "View available upgrades"}))
 
 		if obj.hp < obj.hp_max:
 			var cost := obj.get_repair_cost()
 			options.append(OptionBubble.new(func():
 				_repair_structure(slot, cost)
 				, null, icon_repair, {
-					"title": "Reparar",
+					"title": "Repair",
 					"cost": "Wood %d  Stone %d  Wheat %d" % [cost.wood, cost.stone, cost.wheat]
 				}))
 	
