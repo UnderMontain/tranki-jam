@@ -137,19 +137,59 @@ func clicked_slot(slot: Slot):
 					current_cell.close_slot_options()
 					var item: SlotObjectData = inv.erase_item(s)
 					slot.data.setup(item.duplicate(true))
-					, s))
-			
-			
+					, s, s.texture_view, s.get_info(true)))
 	else:
-		for up in inv.get_upgrades_for(obj):
+		options.append(OptionBubble.new(func():
+			_destroy_structure(slot)
+			, null, icon_destroy, {"title": "Destruir", "desc": "Elimina la estructura permanentemente"}))
+
+		var upgrades := inv.get_upgrades_for(obj)
+		if upgrades:
 			options.append(OptionBubble.new(func():
 				current_cell.close_slot_options()
-				inv.erase_item(up)
-				obj.apply_upgrade(up)
-				, up))
+				_show_upgrade_options(slot)
+				, null, icon_upgrade, {"title": "Mejorar", "desc": "Ver mejoras disponibles"}))
+
+		if obj.hp < obj.hp_max:
+			var cost := obj.get_repair_cost()
+			options.append(OptionBubble.new(func():
+				_repair_structure(slot, cost)
+				, null, icon_repair, {
+					"title": "Reparar",
+					"cost": "Wood %d  Stone %d  Wheat %d" % [cost.wood, cost.stone, cost.wheat]
+				}))
 	
 	if !options.is_empty():
 		slot.show_options(options)
+
+func _destroy_structure(slot: Slot) -> void:
+	current_cell.close_slot_options()
+	# F04: animación de destrucción
+	slot.data.setup(null)
+
+func _show_upgrade_options(slot: Slot) -> void:
+	var inv := GameManager.current_inventory
+	var obj := slot.data.current_object
+	var options: Array[OptionBubble] = []
+	for up in inv.get_upgrades_for(obj):
+		options.append(OptionBubble.new(func():
+			current_cell.close_slot_options()
+			inv.erase_item(up)
+			obj.apply_upgrade(up)
+			, up, up.texture_view, up.get_info(true)))
+	if !options.is_empty():
+		slot.show_options(options)
+
+func _repair_structure(slot: Slot, cost: ResourceCount) -> void:
+	var res := GameManager.resource_player
+	if res.wood >= cost.wood and res.stone >= cost.stone and res.wheat >= cost.wheat:
+		res.wood -= cost.wood
+		res.stone -= cost.stone
+		res.wheat -= cost.wheat
+		GameManager.update_resource.emit()
+		var obj := slot.data.current_object
+		obj.heal(obj.hp_max - obj.hp)
+	current_cell.close_slot_options()
 
 
 
