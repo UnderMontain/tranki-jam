@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://dvnnf568t4is1" path="res://scene/level/cell.gd" id="1_5gda0"]
 [ext_resource type="Script" uid="uid://bts1ec0cn0ryr" path="res://util/circle.gd" id="2_4o84w"]
-[ext_resource type="Texture2D" uid="uid://bthebkhm0re7t" path="res://asset/sprite/brick.png" id="4_5gda0"]
 [ext_resource type="Shader" uid="uid://b7py4yrgtgw4j" path="res://shader/water.gdshader" id="4_vf1yb"]
 [ext_resource type="PackedScene" uid="uid://bf5mn5nk2v3be" path="res://scene/level/slot.tscn" id="5_vf1yb"]
 [ext_resource type="FontFile" uid="uid://cryh1auphqrwk" path="res://asset/font/Matcha Style.ttf" id="6_dkpn3"]
@@ -67,7 +66,6 @@ material = SubResource("ShaderMaterial_5gda0")
 points = PackedVector2Array(36.41305, -93.13479, 22.176039, -97.51012, 7.447081, -99.72232, -7.447081, -99.72232, -22.176039, -97.51012, -36.41305, -93.13479, -5.770751, -19.149372, -3.4943619, -19.69237, -1.1701277, -19.96574, 1.1701277, -19.96574, 3.4943619, -19.69237, 5.770751, -19.149372)
 closed = true
 width = 1.0
-texture = ExtResource("4_5gda0")
 texture_mode = 1
 
 [node name="Marker2D" type="Marker2D" parent="." unique_id=1034255487]
