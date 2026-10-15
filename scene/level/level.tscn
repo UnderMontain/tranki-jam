@@ -49,14 +49,6 @@ icon_repair = ExtResource("8_v42v1")
 z_index = -1
 texture = SubResource("GradientTexture2D_gkot8")
 
-[node name="Polygon2D" type="Polygon2D" parent="." unique_id=1164976775]
-visible = false
-color = Color(0.9137255, 0.9607843, 0.6156863, 1)
-polygon = PackedVector2Array(-17, -16, 0, -21, 17, -17, 22, 0, 16, 17, 0, 21, -18, 17, -23, 0)
-
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1059696208]
-z_index = -1
-
 [node name="Cells" type="Node2D" parent="." unique_id=331925027]
 
 [node name="Path2D" type="Path2D" parent="Cells" unique_id=593649738]
@@ -110,37 +102,6 @@ metadata/_custom_type_script = "uid://bts1ec0cn0ryr"
 
 [node name="ProjectileLayer" type="Node2D" parent="." unique_id=420484053]
 
-[node name="Paths" type="Node2D" parent="." unique_id=45097349]
-visible = false
-
-[node name="Line2D" type="Line2D" parent="Paths" unique_id=1648586597]
-texture_repeat = 2
-points = PackedVector2Array(-24, 24, -30, 0, -22, -20, -1, -28, 18, -20, 29, -1, 23, 21, -1, 30)
-closed = true
-width = 3.0
-texture = ExtResource("8_cqsgc")
-texture_mode = 1
-
-[node name="Enemy" type="Sprite2D" parent="." unique_id=235661930]
-visible = false
-position = Vector2(-2, -10)
-scale = Vector2(0.2, 0.2)
-texture = ExtResource("9_gavly")
-
-[node name="Castle" type="Sprite2D" parent="." unique_id=282348290]
-visible = false
-position = Vector2(0, -2)
-scale = Vector2(0.15, 0.15)
-texture = ExtResource("8_xfrsa")
-
-[node name="Player" type="Node2D" parent="." unique_id=921652930]
-visible = false
-position = Vector2(0, -28)
-
-[node name="Sprite2D" type="Sprite2D" parent="Player" unique_id=1807063198]
-scale = Vector2(0.25, 0.25)
-texture = ExtResource("9_gavly")
-
 [node name="Polygon2D2" type="Polygon2D" parent="." unique_id=950392310]
 color = Color(1, 0.96862745, 0.89411765, 1)
 polygon = PackedVector2Array(18, 0, 12, -3, 11, -2, 10, -1, 10, 1, 11, 2, 12, 3)
@@ -150,7 +111,6 @@ material = SubResource("ShaderMaterial_gkot8")
 points = PackedVector2Array(18, 0, 12, -3, 11, -2, 10, -1, 10, 1, 11, 2, 12, 3)
 closed = true
 width = 1.0
-texture = ExtResource("13_iv3h3")
 texture_mode = 1
 sharp_limit = 3.0
 round_precision = 13
