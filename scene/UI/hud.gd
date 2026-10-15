@@ -58,6 +58,7 @@ func _ready():
 func _show_info(info: Dictionary) -> void:
 	var lines: Array[String] = [info.get("title", "")]
 	if info.has("level"):  lines.append("Level: %d" % info["level"])
+	if info.has("desc"):   lines.append("%s" % info["desc"])
 	if info.has("hp"):     lines.append("Life: %s" % info["hp"])
 	if info.has("damage"): lines.append("Damage: %d" % info["damage"])
 	if info.has("cost"):   lines.append("Cost: %s" % info["cost"])
