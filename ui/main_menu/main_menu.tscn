@@ -1,10 +1,32 @@
 [gd_scene format=3 uid="uid://dh0ogti1gkct1"]
 
 [ext_resource type="Script" uid="uid://dlgghju811ii" path="res://ui/main_menu/main_menu.gd" id="1_mu8pm"]
+[ext_resource type="FontFile" uid="uid://cryh1auphqrwk" path="res://asset/font/Matcha Style.ttf" id="2_i5wg5"]
 [ext_resource type="Script" uid="uid://lj4yue74g2gv" path="res://ui/main_menu/script/audio_bus_slider.gd" id="2_omy8q"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dkpn3"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.42352942, 0.3372549, 0.44313726, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+expand_margin_left = 1.0
+expand_margin_top = 1.0
+expand_margin_right = 1.0
+expand_margin_bottom = 1.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h7g2k"]
 bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_gkot8"]
+font = ExtResource("2_i5wg5")
+font_size = 30
+outline_size = 2
+outline_color = Color(0, 0, 0, 1)
 
 [node name="MainMenu" type="CanvasLayer" unique_id=2084906126 node_paths=PackedStringArray("opcion_menu", "music_volumen_slider", "sfx_volumen_slider")]
 script = ExtResource("1_mu8pm")
@@ -21,19 +43,23 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="Button" type="Button" parent="Menu" unique_id=404887472]
-custom_minimum_size = Vector2(124, 54)
+custom_minimum_size = Vector2(100, 40)
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -62.0
-offset_top = -108.0
-offset_right = 62.0
-offset_bottom = -54.0
+offset_left = -50.0
+offset_top = -20.0
+offset_right = 50.0
+offset_bottom = 20.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("2_i5wg5")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_dkpn3")
 text = "Start"
 
 [node name="Button2" type="Button" parent="Menu" unique_id=1728672718]
@@ -54,19 +80,23 @@ grow_vertical = 2
 text = "Opcion"
 
 [node name="Button3" type="Button" parent="Menu" unique_id=326338451]
-custom_minimum_size = Vector2(124, 54)
+custom_minimum_size = Vector2(100, 30)
 layout_mode = 1
-anchors_preset = 8
+anchors_preset = 7
 anchor_left = 0.5
-anchor_top = 0.5
+anchor_top = 1.0
 anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -62.0
-offset_top = 53.0
-offset_right = 62.0
-offset_bottom = 107.0
+anchor_bottom = 1.0
+offset_left = -50.0
+offset_top = -65.14
+offset_right = 50.0
+offset_bottom = -35.14
 grow_horizontal = 2
-grow_vertical = 2
+grow_vertical = 0
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("2_i5wg5")
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_dkpn3")
 text = "Exit"
 
 [node name="OpcionMenu" type="Control" parent="." unique_id=646300231]
@@ -139,6 +169,18 @@ offset_bottom = 15.5
 grow_horizontal = 2
 grow_vertical = 2
 text = "Back"
+
+[node name="Label" type="Label" parent="." unique_id=1400755260]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -30.5
+offset_top = 25.815
+offset_right = 30.5
+offset_bottom = 48.815006
+grow_horizontal = 2
+text = "Loop TD"
+label_settings = SubResource("LabelSettings_gkot8")
 
 [connection signal="pressed" from="Menu/Button" to="." method="_on_start_pressed"]
 [connection signal="pressed" from="Menu/Button2" to="." method="_on_option_pressed"]
