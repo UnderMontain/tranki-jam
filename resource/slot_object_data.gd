@@ -66,3 +66,18 @@ func get_damage(dmg: int) -> void:
 	hp = maxi(hp - dmg, 0)
 	if hp <= 0:
 		is_alive = false
+
+func get_repair_cost() -> ResourceCount:
+	var missing_pct := float(hp_max - hp) / hp_max
+	var cost := ResourceCount.new()
+	if resource_cost:
+		cost.wood = maxi(1, roundi(resource_cost.wood * missing_pct))
+		cost.stone = maxi(1, roundi(resource_cost.stone * missing_pct))
+		cost.wheat = maxi(1, roundi(resource_cost.wheat * missing_pct))
+	return cost
+
+func heal(amount: int) -> void:
+	hp = min(hp + amount, hp_max)
+	if hp > 0:
+		is_alive = true
+	emit_changed()
