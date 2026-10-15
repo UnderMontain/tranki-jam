@@ -8,11 +8,10 @@
 [ext_resource type="Script" uid="uid://bts1ec0cn0ryr" path="res://util/circle.gd" id="5_dcgxc"]
 [ext_resource type="Resource" uid="uid://dx6fwtns7bhxo" path="res://data/cells/meadow.tres" id="5_jewbg"]
 [ext_resource type="Texture2D" uid="uid://dc6six372a262" path="res://asset/sprite/camino4.png" id="5_n6afj"]
-[ext_resource type="Texture2D" uid="uid://bkr7ybbcpbepg" path="res://asset/sprite/camino2.png" id="8_cqsgc"]
-[ext_resource type="Texture2D" uid="uid://cfj0k5mwsbs85" path="res://asset/sprite/structure/Castle.png" id="8_xfrsa"]
-[ext_resource type="Texture2D" uid="uid://df1x71wcp6bi0" path="res://asset/sprite/enemy.png" id="9_gavly"]
+[ext_resource type="Texture2D" uid="uid://dl5eohe0lql5d" path="res://asset/sprite/structure/trash_png.png" id="6_iv3h3"]
+[ext_resource type="Texture2D" uid="uid://ds5ki71kyn5pp" path="res://asset/sprite/structure/upgrade.png" id="7_v42v1"]
+[ext_resource type="Texture2D" uid="uid://capfgtq5cemoh" path="res://asset/sprite/structure/hammer.png" id="8_v42v1"]
 [ext_resource type="Shader" uid="uid://b7py4yrgtgw4j" path="res://shader/water.gdshader" id="12_jewbg"]
-[ext_resource type="Texture2D" uid="uid://bthebkhm0re7t" path="res://asset/sprite/brick.png" id="13_iv3h3"]
 [ext_resource type="PackedScene" uid="uid://cba86hkilwbes" path="res://scene/UI/hud.tscn" id="13_nngl3"]
 
 [sub_resource type="Gradient" id="Gradient_gavly"]
@@ -42,6 +41,9 @@ script = ExtResource("1_plauu")
 terrains = Array[ExtResource("2_plauu")]([ExtResource("3_gavly"), ExtResource("4_bgstj"), ExtResource("5_jewbg"), ExtResource("3_gavly"), ExtResource("4_bgstj"), ExtResource("3_gavly"), ExtResource("5_jewbg"), ExtResource("4_bgstj")])
 cells = [NodePath("Cells/Cell3"), NodePath("Cells/Cell4"), NodePath("Cells/Cell5"), NodePath("Cells/Cell6"), NodePath("Cells/Cell7"), NodePath("Cells/Cell8"), NodePath("Cells/Cell"), NodePath("Cells/Cell2")]
 camera = NodePath("Camera2D")
+icon_destroy = ExtResource("6_iv3h3")
+icon_upgrade = ExtResource("7_v42v1")
+icon_repair = ExtResource("8_v42v1")
 
 [node name="Water" type="Sprite2D" parent="." unique_id=565663932]
 z_index = -1
