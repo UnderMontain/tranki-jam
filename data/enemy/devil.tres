@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="EnemyData" format=3 uid="uid://c4iewjc1pp66d"]
 
 [ext_resource type="Script" uid="uid://d1vshk1a4wsxm" path="res://resource/enemy_data.gd" id="1_7u4v3"]
-[ext_resource type="Texture2D" uid="uid://df1x71wcp6bi0" path="res://asset/sprite/enemy.png" id="2_c530e"]
+[ext_resource type="Texture2D" uid="uid://bwudpvvpw8whn" path="res://asset/sprite/structure/enemy.png" id="2_c530e"]
 
 [resource]
 script = ExtResource("1_7u4v3")
