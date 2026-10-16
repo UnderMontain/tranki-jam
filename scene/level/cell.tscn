@@ -56,9 +56,9 @@ polygon = PackedVector2Array(-8.977725, -32.10158, -6.7700467, -32.638588, -4.53
 
 [node name="Circle" type="Node2D" parent="." unique_id=2060232726]
 visible = false
-position = Vector2(0, -78)
+position = Vector2(0, -75)
 script = ExtResource("2_4o84w")
-radius = 5
+radius = 10
 
 [node name="Line2D" type="Line2D" parent="." unique_id=633557480]
 z_index = -1
