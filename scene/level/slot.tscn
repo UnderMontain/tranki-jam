@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://c8fe6b4mdw8sl" path="res://asset/sprite/structure/Sprites1.png" id="2_1awkl"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gkot8"]
-size = Vector2(94, 94)
+size = Vector2(50, 50)
 
 [node name="Slot" type="Area2D" unique_id=1293540492]
 scale = Vector2(0.15, 0.15)
