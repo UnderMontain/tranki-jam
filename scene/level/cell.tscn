@@ -8,7 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://bf5mn5nk2v3be" path="res://scene/level/slot.tscn" id="5_vf1yb"]
 [ext_resource type="FontFile" uid="uid://cryh1auphqrwk" path="res://asset/font/Matcha Style.ttf" id="6_dkpn3"]
 [ext_resource type="Texture2D" uid="uid://b2gfl7ejv3b74" path="res://asset/sprite/structure/grassleaf.png" id="7_ea0e1"]
-[ext_resource type="Shader" uid="uid://dbqsl1dvxnq3l" path="res://shader/wind.tres" id="7_viciw"]
+[ext_resource type="Shader" uid="uid://dbqsl1dvxnq3l" path="res://shader/grass_shader.tres" id="7_viciw"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_viciw"]
 shader = ExtResource("4_viciw")
