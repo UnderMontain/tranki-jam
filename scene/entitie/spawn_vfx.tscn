@@ -30,8 +30,10 @@ scale_curve = SubResource("CurveTexture_fd4fb")
 
 [node name="GPUParticles2D" type="GPUParticles2D" unique_id=822906244]
 z_index = 9
+emitting = false
 amount = 20
 texture = SubResource("GradientTexture2D_np7bi")
+one_shot = true
 explosiveness = 1.0
 local_coords = true
 process_material = SubResource("ParticleProcessMaterial_gkot8")
