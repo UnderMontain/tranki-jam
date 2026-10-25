@@ -67,29 +67,37 @@ end_cap_mode = 2
 round_precision = 30
 
 [node name="Cell" parent="Cells" unique_id=926780219 instance=ExtResource("2_dcgxc")]
+color_3 = Color(0.4392157, 0.654902, 0.32156864, 1)
 
 [node name="Cell2" parent="Cells" unique_id=2089692501 instance=ExtResource("2_dcgxc")]
 rotation = 0.7853982
 scale = Vector2(0.99999994, 0.99999994)
+noise_offset = Vector2(0.13, 0.71)
 
 [node name="Cell3" parent="Cells" unique_id=580065015 instance=ExtResource("2_dcgxc")]
 rotation = 1.5707964
+noise_offset = Vector2(0.26, 0.42)
 
 [node name="Cell4" parent="Cells" unique_id=217928913 instance=ExtResource("2_dcgxc")]
 rotation = 2.3561945
 scale = Vector2(0.99999994, 0.99999994)
+noise_offset = Vector2(0.39, 0.13)
 
 [node name="Cell5" parent="Cells" unique_id=995267621 instance=ExtResource("2_dcgxc")]
 rotation = -3.1415925
+noise_offset = Vector2(0.52, 0.84)
 
 [node name="Cell6" parent="Cells" unique_id=637868210 instance=ExtResource("2_dcgxc")]
 rotation = -2.3561945
+noise_offset = Vector2(0.65, 0.55)
 
 [node name="Cell7" parent="Cells" unique_id=1926141839 instance=ExtResource("2_dcgxc")]
 rotation = -1.5707964
+noise_offset = Vector2(0.78, 0.26)
 
 [node name="Cell8" parent="Cells" unique_id=776954295 instance=ExtResource("2_dcgxc")]
 rotation = -0.7853983
+noise_offset = Vector2(0.91, 0.97)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1025363221]
 zoom = Vector2(1.1, 1.1)

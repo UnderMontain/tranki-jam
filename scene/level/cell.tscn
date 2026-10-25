@@ -2,9 +2,21 @@
 
 [ext_resource type="Script" uid="uid://dvnnf568t4is1" path="res://scene/level/cell.gd" id="1_5gda0"]
 [ext_resource type="Script" uid="uid://bts1ec0cn0ryr" path="res://util/circle.gd" id="2_4o84w"]
+[ext_resource type="Texture2D" uid="uid://kc0kcwm1ctys" path="res://shader/placeholder_grass.tres" id="2_ea0e1"]
 [ext_resource type="Shader" uid="uid://b7py4yrgtgw4j" path="res://shader/water.gdshader" id="4_vf1yb"]
+[ext_resource type="Shader" uid="uid://c7lk0a8ecskt5" path="res://shader/patch_of_grass.tres" id="4_viciw"]
 [ext_resource type="PackedScene" uid="uid://bf5mn5nk2v3be" path="res://scene/level/slot.tscn" id="5_vf1yb"]
 [ext_resource type="FontFile" uid="uid://cryh1auphqrwk" path="res://asset/font/Matcha Style.ttf" id="6_dkpn3"]
+[ext_resource type="Texture2D" uid="uid://b2gfl7ejv3b74" path="res://asset/sprite/structure/grassleaf.png" id="7_ea0e1"]
+[ext_resource type="Shader" uid="uid://dbqsl1dvxnq3l" path="res://shader/wind.tres" id="7_viciw"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_viciw"]
+shader = ExtResource("4_viciw")
+shader_parameter/color_1 = Color(0, 0, 0, 1)
+shader_parameter/color_2 = Color(0, 0, 0, 1)
+shader_parameter/noise_origin = Vector2(0, 0)
+shader_parameter/noise_inv_size = Vector2(0.01, 0.01)
+shader_parameter/color_3 = Color(0, 0, 0, 1)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_5gda0"]
 shader = ExtResource("4_vf1yb")
@@ -13,17 +25,31 @@ shader_parameter/speed = 1.5
 shader_parameter/segments = 30.0
 shader_parameter/steps = 60.0
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ea0e1"]
+shader = ExtResource("7_viciw")
+shader_parameter/velocity = 2.0
+shader_parameter/noise_origin = Vector2(0, 0)
+shader_parameter/noise_inv_size = Vector2(0, 0)
+shader_parameter/color_1 = Color(0, 0, 0, 1)
+shader_parameter/color_2 = Color(0, 0, 0, 1)
+shader_parameter/color_3 = Color(0, 0, 0, 1)
+
 [sub_resource type="LabelSettings" id="LabelSettings_gkot8"]
 font = ExtResource("6_dkpn3")
 font_size = 12
 
 [node name="Cell" type="Area2D" unique_id=926780219 node_paths=PackedStringArray("slots")]
-y_sort_enabled = true
 script = ExtResource("1_5gda0")
 slots = [NodePath("Slots/Slot"), NodePath("Slots/Slot2"), NodePath("Slots/Slot3"), NodePath("Slots/Slot4"), NodePath("Slots/Slot5"), NodePath("Slots/Slot6")]
+grass_size = Vector2(24, 24)
+grass_scale_range = Vector2(0.1, 0.1)
+noise_tex = ExtResource("2_ea0e1")
+color_1 = Color(0.6901961, 0.92156863, 0.5764706, 1)
+color_2 = Color(0.5803922, 0.83137256, 0.4509804, 1)
+color_3 = Color(0.4372976, 0.6557645, 0.32225367, 1)
+grass_step = 1.4
 
 [node name="Slots" type="Node2D" parent="." unique_id=373468658]
-y_sort_enabled = true
 
 [node name="Slot" parent="Slots" unique_id=727165449 instance=ExtResource("5_vf1yb")]
 position = Vector2(-20, -88)
@@ -45,10 +71,9 @@ position = Vector2(-5, -41)
 
 [node name="Polygon2D" type="Polygon2D" parent="." unique_id=706958791]
 z_index = -1
-texture_repeat = 2
-color = Color(0, 0, 0, 1)
+material = SubResource("ShaderMaterial_viciw")
 polygon = PackedVector2Array(36.41305, -93.13479, 22.176039, -97.51012, 7.447081, -99.72232, -7.447081, -99.72232, -22.176039, -97.51012, -36.41305, -93.13479, -5.770751, -19.149372, -3.4943619, -19.69237, -1.1701277, -19.96574, 1.1701277, -19.96574, 3.4943619, -19.69237, 5.770751, -19.149372)
-uv = PackedVector2Array(-8.977725, -32.10158, -6.7700467, -32.638588, -4.530915, -33.023956, -2.2707322, -33.2559, 2.0410106e-15, -33.333332, 2.2707322, -33.2559, 4.530915, -33.023956, 6.7700467, -32.638588, 8.977725, -32.10158, 34.5432, -93.844376, 26.145014, -96.5217, 17.543692, -98.449066, 8.806056, -99.61151, 6.1230318e-15, -100, -8.806056, -99.61151, -17.543692, -98.449066, -26.145014, -96.5217, -34.5432, -93.844376)
+uv = PackedVector2Array(36.41305, -93.13479, 22.176039, -97.51012, 7.447081, -99.72232, -7.447081, -99.72232, -22.176039, -97.51012, -36.41305, -93.13479, -5.770751, -19.149372, -3.4943619, -19.69237, -1.1701277, -19.96574, 1.1701277, -19.96574, 3.4943619, -19.69237, 5.770751, -19.149372)
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=1591696243]
 visible = false
@@ -61,6 +86,7 @@ script = ExtResource("2_4o84w")
 radius = 10
 
 [node name="Line2D" type="Line2D" parent="." unique_id=633557480]
+visible = false
 z_index = -1
 material = SubResource("ShaderMaterial_5gda0")
 points = PackedVector2Array(36.41305, -93.13479, 22.176039, -97.51012, 7.447081, -99.72232, -7.447081, -99.72232, -22.176039, -97.51012, -36.41305, -93.13479, -5.770751, -19.149372, -3.4943619, -19.69237, -1.1701277, -19.96574, 1.1701277, -19.96574, 3.4943619, -19.69237, 5.770751, -19.149372)
@@ -72,6 +98,11 @@ texture_mode = 1
 position = Vector2(0, -69)
 
 [node name="EnemyContainer" type="Node2D" parent="." unique_id=1239082452]
+
+[node name="MultiMeshInstance2D" type="MultiMeshInstance2D" parent="." unique_id=1555245694]
+z_index = -1
+material = SubResource("ShaderMaterial_ea0e1")
+texture = ExtResource("7_ea0e1")
 
 [node name="Label" type="Label" parent="." unique_id=303246474]
 visible = false
